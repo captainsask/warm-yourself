@@ -1,0 +1,32 @@
+{
+  "name": "warm-yourself",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "desktop": "mkdir -p desktop/.build && swiftc desktop/WarmYourself.swift desktop/VisitorScheduler.swift -o desktop/.build/WarmYourself && desktop/.build/WarmYourself \"$PWD/desktop/fire.html\"",
+    "desktop:package": "node scripts/package-desktop.mjs",
+    "desktop:package:mac": "node scripts/package-desktop.mjs --mac",
+    "desktop:package:win": "node scripts/package-desktop.mjs --win",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

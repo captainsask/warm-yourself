@@ -1,0 +1,77 @@
+{
+  "windowMinutes": 1,
+  "visitors": {
+    "santa": {
+      "percentage": 4,
+      "speechBubble": { "enabled": false, "message": "", "durationSeconds": 4, "chance": 100 }
+    },
+    "elf": {
+      "percentage": 7,
+      "speechBubble": { "enabled": false, "message": "", "durationSeconds": 4, "chance": 100 }
+    },
+    "together": {
+      "percentage": 5,
+      "speechBubble": { "enabled": false, "message": "", "durationSeconds": 4, "chance": 100 }
+    },
+    "reindeer": {
+      "percentage": 7,
+      "speechBubble": { "enabled": false, "message": "", "durationSeconds": 4, "chance": 100 }
+    },
+    "snowman": {
+      "percentage": 12,
+      "speechBubble": { "enabled": false, "message": "", "durationSeconds": 4, "chance": 100 }
+    },
+    "traveler": {
+      "percentage": 5,
+      "speechBubble": { "enabled": true, "message": "Stay a while and listen.", "durationSeconds": 4, "chance": 100 }
+    },
+    "krampus": {
+      "percentage": 5,
+      "speechBubble": { "enabled": false, "message": "", "durationSeconds": 4, "chance": 100 }
+    },
+    "carolers": {
+      "percentage": 5,
+      "speechBubble": { "enabled": true, "message": "\u266a", "durationSeconds": 4, "chance": 100 }
+    },
+    "santa-krampus": {
+      "percentage": 5,
+      "speechBubble": { "enabled": false, "message": "", "durationSeconds": 4, "chance": 100 }
+    },
+    "yeti": {
+      "percentage": 5,
+      "speechBubble": { "enabled": false, "message": "", "durationSeconds": 4, "chance": 100 }
+    },
+    "mrs-claus": {
+      "percentage": 5,
+      "speechBubble": { "enabled": false, "message": "", "durationSeconds": 4, "chance": 100 }
+    },
+    "santa-mrs-claus": {
+      "percentage": 5,
+      "speechBubble": { "enabled": false, "message": "", "durationSeconds": 4, "chance": 100 }
+    },
+    "snowman-yeti": {
+      "percentage": 5,
+      "speechBubble": { "enabled": true, "message": "Father?", "durationSeconds": 4, "chance": 100 }
+    },
+    "krampus-yeti": {
+      "percentage": 5,
+      "speechBubble": { "enabled": false, "message": "", "durationSeconds": 4, "chance": 100 }
+    },
+    "scrooge": {
+      "percentage": 5,
+      "speechBubble": { "enabled": true, "message": "Bah, humbug!", "durationSeconds": 4, "chance": 100 }
+    },
+    "handyman": {
+      "percentage": 5,
+      "speechBubble": { "enabled": true, "message": "It's a me!", "durationSeconds": 4, "chance": 100 }
+    },
+    "child": {
+      "percentage": 5,
+      "speechBubble": { "enabled": true, "message": "AHHHHHHHH", "durationSeconds": 3, "chance": 100 }
+    },
+    "nutcracker": {
+      "percentage": 5,
+      "speechBubble": { "enabled": false, "message": "", "durationSeconds": 4, "chance": 100 }
+    }
+  }
+}

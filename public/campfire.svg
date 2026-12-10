@@ -1,0 +1,1343 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -40 220 200" overflow="hidden" shape-rendering="crispEdges" role="button" tabindex="0" aria-label="Add a log to the fire" data-campfire="">
+  <style>
+    :root { background: transparent; }
+    /* Hide the 20-unit side margins (20 / 220 of the viewBox width) except in wide scenes. */
+    [data-campfire] { clip-path: inset(0 9.0909% 0 9.0909%); }
+    [data-campfire].visiting-krampus-yeti { clip-path: none; }
+    .manual-flare, .flame-outer, .flame-inner { transform-origin: 80px 115px; }
+    .flame-outer { animation: flicker 0.7s steps(2, end) infinite alternate; }
+    .flame-inner { animation: flicker-inner 0.5s steps(2, end) infinite alternate; }
+    .embers { animation: embers 2s steps(3, end) infinite; }
+    .hand { opacity: 0; }
+    .adding-log .hand { animation: add-log-hand 3.6s steps(8, end) both; }
+    .adding-log .added-log { animation: release-log 3.6s steps(1, end) both; }
+    .adding-log .manual-flare { animation: log-flare 3.6s steps(6, end) both; }
+    .visitor, .elf-visitor, .reindeer-visitor, .snowman-visitor, .traveler-visitor, .krampus-visitor, .carolers-visitor, .yeti-visitor, .mrs-claus-visitor, .scrooge-visitor, .handyman-visitor, .handyman-fireball, .handyman-smoke, .child-visitor, .nutcracker-visitor, .love-heart { opacity: 0; }
+    .visiting-nutcracker .nutcracker-visitor { animation: nutcracker-visit 7.5s steps(6, end) both; }
+    .visiting-nutcracker .nutcracker-sprite { animation: nutcracker-hop 7.5s steps(4, end) both; }
+    .visiting-child .child-visitor { animation: child-visit 9.5s steps(6, end) both; }
+    .visiting-child .child-sprite { animation: visitor-step 9.5s steps(1, end) both; }
+    .child-hands-cheeks, .child-mouth-open { opacity: 0; }
+    .visiting-child .child-hands-cheeks { animation: child-show-pose 5s steps(1, end) 2.7s; }
+    .visiting-child .child-rest { animation: child-hide-pose 5s steps(1, end) 2.7s; }
+    .visiting-child .child-mouth-open { animation: child-show-pose 3s steps(1, end) 4.7s; }
+    .visiting-child .child-mouth-rest { animation: child-hide-pose 3s steps(1, end) 4.7s; }
+    .visiting-handyman .handyman-visitor { animation: handyman-visit 12s steps(6, end) both; }
+    .visiting-handyman .handyman-sprite { animation: handyman-step 12s steps(1, end) both; }
+    .handyman-arm-cast { opacity: 0; }
+    .visiting-handyman .handyman-head { animation: handyman-look 12s steps(1, end) both; transform-origin: 24px 108px; }
+    .visiting-handyman .handyman-arm-cast { animation: handyman-arm-cast 12s steps(1, end) both; }
+    .visiting-handyman .handyman-arm-rest { animation: handyman-arm-rest 12s steps(1, end) both; }
+    .visiting-handyman .handyman-fireball { animation: handyman-fireball 12s linear both; }
+    .visiting-handyman .fire-light { animation: handyman-firelight 12s linear both; }
+    .visiting-handyman .handyman-smoke { animation: handyman-smoke 12s linear both; }
+    .visiting-handyman .smoke-puff { animation: smoke-rise 2.4s steps(6, end) infinite; }
+    .visiting-handyman .smoke-puff:nth-child(2) { animation-delay: -0.8s; }
+    .visiting-handyman .smoke-puff:nth-child(3) { animation-delay: -1.6s; }
+    .visiting-handyman .manual-flare { animation: handyman-flare 12s steps(6, end) both; }
+    .visiting-handyman.adding-log .manual-flare { animation: log-flare 3.6s steps(6, end) both; }
+    .visiting-scrooge .scrooge-visitor { animation: santa-visit 7.5s steps(6, end) both; }
+    .visiting-scrooge .scrooge-sprite { animation: visitor-step 7.5s steps(1, end) both; }
+    .scrooge-arms-warm { opacity: 0; }
+    .visiting-scrooge .scrooge-arms-rest { animation: scrooge-arms-rest 7.5s steps(1, end) both; }
+    .visiting-scrooge .scrooge-arms-warm { animation: scrooge-arms-warm 7.5s steps(1, end) both; }
+    .visiting-scrooge .scrooge-hand-near { animation: scrooge-rub-near 7.5s steps(1, end) both; }
+    .visiting-scrooge .scrooge-hand-far { animation: scrooge-rub-far 7.5s steps(1, end) both; }
+    .visiting-mrs-claus .mrs-claus-visitor { animation: mrs-claus-visit 7.5s steps(6, end) both; }
+    .visiting-santa-mrs-claus .visitor { animation: santa-mrs-claus-santa-visit 12s steps(6, end) both; }
+    .visiting-santa-mrs-claus .mrs-claus-visitor { animation: santa-mrs-claus-mrs-visit 12s steps(6, end) both; }
+    .visiting-santa-mrs-claus .santa-sprite, .visiting-santa-mrs-claus .mrs-claus-sprite { animation: santa-mrs-claus-step 12s steps(1, end) both; }
+    .visiting-santa-mrs-claus .love-heart { animation: santa-mrs-claus-heart 12s steps(1, end) both; }
+    .visiting-santa-mrs-claus .love-heart-1 { animation-delay: 0.00s; }
+    .visiting-santa-mrs-claus .love-heart-2 { animation-delay: 0.45s; }
+    .visiting-santa-mrs-claus .love-heart-3 { animation-delay: 0.90s; }
+    .visiting-santa-mrs-claus .love-heart-4 { animation-delay: 1.35s; }
+    .visiting-santa-mrs-claus .love-heart-5 { animation-delay: 1.80s; }
+    .visiting-santa-mrs-claus .love-heart-6 { animation-delay: 2.25s; }
+    .visiting-santa .visitor { animation: santa-visit 7.5s steps(6, end) both; }
+    .visiting-elf .elf-visitor { animation: elf-visit 7.5s steps(6, end) both; }
+    .visiting-reindeer .reindeer-visitor { animation: reindeer-visit 7.5s steps(6, end) both; }
+    .visiting-snowman .snowman-visitor { animation: snowman-visit 7.5s steps(2, end) both; }
+    .visiting-traveler .traveler-visitor { animation: traveler-visit 7.5s steps(6, end) both; }
+    .visiting-krampus .krampus-visitor { animation: krampus-visit 7.5s steps(6, end) both; }
+    .visiting-carolers .carolers-visitor { animation: carolers-visit 7.5s steps(6, end) both; }
+    .visiting-yeti .yeti-visitor { animation: yeti-visit 7.5s steps(6, end) both; }
+    .visiting-yeti .yeti-sprite { animation: yeti-step 7.5s steps(1, end) both; }
+    .yeti-roar { opacity: 0; }
+    .visiting-yeti .yeti-roar { animation: yeti-roar 7.5s steps(1, end) both; }
+    .visiting-yeti .yeti-rest { animation: yeti-rest 7.5s steps(1, end) both; }
+    .visiting-snowman-yeti .yeti-visitor { animation: yeti-visit 12s steps(6, end) both; }
+    .visiting-snowman-yeti .snowman-visitor { animation: snowman-visit 12s steps(2, end) both; }
+    .visiting-snowman-yeti .yeti-sprite { animation: visitor-step 12s steps(1, end) both; }
+    .yeti-worried { opacity: 0; }
+    .visiting-snowman-yeti .yeti-worried { animation: yeti-worried 12s steps(1, end) both; }
+    .visiting-krampus-yeti .yeti-visitor { animation: krampus-yeti-left 12s steps(6, end) both; }
+    .visiting-krampus-yeti .krampus-visitor { animation: krampus-yeti-right 12s steps(6, end) both; }
+    .visiting-krampus-yeti .yeti-sprite,
+    .visiting-krampus-yeti .krampus-sprite { animation: krampus-yeti-step 12s steps(1, end) both; }
+    .krampus-turn, .yeti-turn { transform-box: fill-box; transform-origin: center; }
+    .visiting-krampus-yeti .krampus-turn,
+    .visiting-krampus-yeti .yeti-turn { animation: krampus-yeti-turn 12s steps(1, end) both; }
+    .visiting-krampus-yeti .yeti-head { animation: yeti-nod 12s steps(1, end) both; }
+    .visiting-krampus-yeti .krampus-head { animation: krampus-nod 12s steps(1, end) both; }
+    .visiting-santa-krampus .visitor { animation: santa-krampus-santa-visit 12s steps(6, end) both; }
+    .visiting-santa-krampus .santa-sprite { animation: santa-krampus-santa-step 12s steps(1, end) both; }
+    .visiting-santa-krampus .krampus-visitor { animation: santa-krampus-escape 12s steps(8, end) both; }
+    .visiting-santa-krampus .krampus-sprite { animation: krampus-frightened-step 12s steps(1, end) both; }
+    .krampus-startled { opacity: 0; }
+    .visiting-santa-krampus .krampus-startled { animation: krampus-startled 12s steps(1, end) both; }
+    .caroler-mouth-open { opacity: 0; }
+    .visiting-carolers .caroler-mouth-open { animation: carolers-sing 7.5s steps(1, end) both; }
+    .visiting-carolers .speech-bubble text:first-of-type { font-size: 120px; transform: translateY(7px); }
+    .music-speech-frame { display: none; }
+    .visiting-carolers .standard-speech-frame { display: none; }
+    .visiting-carolers .music-speech-frame { display: inline; }
+    .speech-bubble { opacity: 0; pointer-events: none; }
+    .speech-visible .speech-bubble { opacity: 1; }
+    .visiting-yeti .standard-speech-frame,
+    .visiting-snowman-yeti .standard-speech-frame { transform: scaleX(0.65); }
+    .visiting-snowman .snowman-hat { animation: snowman-hat-tip 7.5s steps(4, end) both; }
+    .visiting-snowman .snowman-arm-rest { animation: snowman-arm-rest 7.5s steps(1, end) both; }
+    .snowman-arm-tip { opacity: 0; }
+    .visiting-snowman .snowman-arm-tip { animation: snowman-arm-tip 7.5s steps(1, end) both; }
+    .snowman-hat { transform-origin: 146px 62px; }
+    .visiting-santa .santa-sprite, .visiting-elf .elf-sprite,
+    .visiting-reindeer .reindeer-sprite, .visiting-traveler .traveler-sprite,
+    .visiting-krampus .krampus-sprite,
+    .visiting-carolers .carolers-sprite,
+    .visiting-mrs-claus .mrs-claus-sprite { animation: visitor-step 7.5s steps(1, end) both; }
+    @keyframes add-log-hand {
+      0% { opacity: 0; transform: translateX(30px); }
+      5% { opacity: 1; }
+      38%, 55% { opacity: 1; transform: translateX(-50px); }
+      90%, 100% { opacity: 0; transform: translateX(30px); }
+    }
+    @keyframes release-log {
+      0%, 44% { opacity: 1; }
+      45%, 100% { opacity: 0; }
+    }
+    @keyframes log-flare {
+      0%, 44%, 100% { transform: scale(1); }
+      55% { transform: scale(1.12, 1.5); }
+      72% { transform: scale(1.06, 1.3); }
+    }
+    @keyframes santa-visit {
+      0% { opacity: 1; transform: translateX(-66px); }
+      20%, 80% { opacity: 1; transform: translateX(0); }
+      100% { opacity: 1; transform: translateX(-66px); }
+    }
+    @keyframes elf-visit {
+      0% { opacity: 1; transform: translateX(38px); }
+      20%, 80% { opacity: 1; transform: translateX(0); }
+      100% { opacity: 1; transform: translateX(38px); }
+    }
+    @keyframes reindeer-visit {
+      0% { opacity: 1; transform: translateX(-65px); }
+      20%, 80% { opacity: 1; transform: translateX(0); }
+      100% { opacity: 1; transform: translateX(-65px); }
+    }
+    @keyframes traveler-visit {
+      0% { opacity: 1; transform: translateX(-95px); }
+      20%, 80% { opacity: 1; transform: translateX(0); }
+      100% { opacity: 1; transform: translateX(-95px); }
+    }
+    @keyframes krampus-visit {
+      0% { opacity: 1; transform: translateX(120px); }
+      20%, 80% { opacity: 1; transform: translateX(0); }
+      100% { opacity: 1; transform: translateX(120px); }
+    }
+    @keyframes carolers-visit {
+      0% { opacity: 1; transform: translateX(90px); }
+      20%, 80% { opacity: 1; transform: translateX(0); }
+      100% { opacity: 1; transform: translateX(90px); }
+    }
+    @keyframes carolers-sing {
+      0%, 19.999%, 80%, 100% { opacity: 0; }
+      20%, 79.999% { opacity: 1; }
+    }
+    @keyframes yeti-visit {
+      0% { opacity: 1; transform: translateX(-120px); }
+      20%, 80% { opacity: 1; transform: translateX(0); }
+      100% { opacity: 1; transform: translateX(-120px); }
+    }
+    @keyframes krampus-yeti-left {
+      0%, 84%, 100% { opacity: 1; transform: translateX(-138px); }
+      20%, 62% { opacity: 1; transform: translateX(-18px); }
+    }
+    @keyframes krampus-yeti-right {
+      0%, 84%, 100% { opacity: 1; transform: translateX(138px); }
+      20%, 62% { opacity: 1; transform: translateX(18px); }
+    }
+    @keyframes krampus-yeti-step {
+      0%, 8%, 16%, 20%, 62%, 66%, 74%, 82%, 100% { transform: translateY(0); }
+      4%, 12%, 70%, 78% { transform: translateY(-2px); }
+    }
+    @keyframes krampus-yeti-turn {
+      0%, 58% { transform: scaleX(1); }
+      59.5% { transform: scaleX(0.4); }
+      61% { transform: scaleX(-0.4); }
+      62%, 100% { transform: scaleX(-1); }
+    }
+    @keyframes yeti-nod {
+      0%, 40%, 46%, 100% { transform: translate(0, 0); }
+      42% { transform: translate(1px, 1px); }
+      43%, 45% { transform: translate(1px, 2px); }
+    }
+    @keyframes krampus-nod {
+      0%, 40%, 46%, 100% { transform: translate(0, 0); }
+      42% { transform: translate(-1px, 1px); }
+      43%, 45% { transform: translate(-1px, 2px); }
+    }
+    @keyframes krampus-yeti-reduced-nod {
+      0%, 39.999%, 60%, 100% { transform: translate(0, 0); }
+      40%, 59.999% { transform: translate(0, 2px); }
+    }
+    @keyframes scrooge-arms-rest {
+      0%, 23.999%, 76%, 100% { opacity: 1; }
+      24%, 75.999% { opacity: 0; }
+    }
+    @keyframes scrooge-arms-warm {
+      0%, 23.999%, 76%, 100% { opacity: 0; }
+      24%, 75.999% { opacity: 1; }
+    }
+    @keyframes scrooge-rub-near {
+      0%, 30%, 32%, 34%, 36%, 38%, 56%, 58%, 60%, 62%, 64%, 100% { transform: translateY(0); }
+      31%, 33%, 35%, 37%, 57%, 59%, 61%, 63% { transform: translateY(-1px); }
+    }
+    @keyframes scrooge-rub-far {
+      0%, 30%, 32%, 34%, 36%, 38%, 56%, 58%, 60%, 62%, 64%, 100% { transform: translateY(0); }
+      31%, 33%, 35%, 37%, 57%, 59%, 61%, 63% { transform: translateY(1px); }
+    }
+    @keyframes nutcracker-visit {
+      0%, 100% { opacity: 1; transform: translateX(52px); }
+      20%, 80% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes nutcracker-hop {
+      0%, 6.667%, 13.333%, 20%, 80%, 86.667%, 93.333%, 100% { transform: translateY(0); }
+      3.333%, 10%, 16.667%, 83.333%, 90%, 96.667% { transform: translateY(-9px); }
+    }
+    @keyframes child-visit {
+      0%, 100% { opacity: 1; transform: translateX(38px); }
+      16%, 82% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes child-show-pose {
+      from, to { opacity: 1; }
+    }
+    @keyframes child-hide-pose {
+      from, to { opacity: 0; }
+    }
+    @keyframes handyman-visit {
+      0%, 20% { opacity: 0; transform: translateX(-72px); }
+      20.001% { opacity: 1; transform: translateX(-72px); }
+      35%, 84% { opacity: 1; transform: translateX(0); }
+      100% { opacity: 1; transform: translateX(-72px); }
+    }
+    @keyframes handyman-step {
+      0%, 20%, 26%, 32%, 35%, 84%, 90%, 96%, 100% { transform: translateY(0); }
+      23%, 29%, 87%, 93% { transform: translateY(-2px); }
+    }
+    @keyframes handyman-look {
+      0%, 36%, 47%, 100% { transform: rotate(0deg); }
+      39%, 44% { transform: rotate(8deg); }
+    }
+    @keyframes handyman-arm-cast {
+      0%, 47.999%, 61%, 100% { opacity: 0; }
+      48%, 60.999% { opacity: 1; }
+    }
+    @keyframes handyman-arm-rest {
+      0%, 47.999%, 61%, 100% { opacity: 1; }
+      48%, 60.999% { opacity: 0; }
+    }
+    /* A short charge above his palm, then impact at 55% (6.6 s). */
+    @keyframes handyman-fireball {
+      0%, 47.999% { opacity: 0; transform: translate(47px, 57px) scale(0.5); }
+      48% { opacity: 1; transform: translate(47px, 57px) scale(0.5); }
+      51% { opacity: 1; transform: translate(47px, 57px) scale(1); }
+      52% { transform: translate(55px, 61px); }
+      53% { transform: translate(63px, 72px); }
+      54% { transform: translate(71px, 88px); }
+      54.999% { opacity: 1; transform: translate(80px, 113px); }
+      55%, 100% { opacity: 0; transform: translate(80px, 113px); }
+    }
+    @keyframes handyman-firelight {
+      0%, 55%, 100% { opacity: 1; }
+      8% { opacity: 0.45; }
+      15%, 54.999% { opacity: 0; }
+    }
+    @keyframes handyman-smoke {
+      0%, 10%, 60%, 100% { opacity: 0; }
+      15%, 55% { opacity: 0.8; }
+    }
+    @keyframes smoke-rise {
+      0% { opacity: 0; transform: translate(0, 0); }
+      20% { opacity: 0.6; }
+      60% { opacity: 0.4; }
+      100% { opacity: 0; transform: translate(6px, -52px); }
+    }
+    @keyframes handyman-flare {
+      0%, 55%, 75%, 100% { transform: scale(1); }
+      15%, 54.999% { transform: scale(0.4, 0.1); }
+      60% { transform: scale(1.12, 1.5); }
+      67% { transform: scale(1.06, 1.3); }
+    }
+    @keyframes handyman-reduced-visit {
+      0%, 19.999% { opacity: 0; }
+      20%, 100% { opacity: 1; }
+    }
+    @keyframes handyman-reduced-firelight {
+      0%, 51.999% { opacity: 0; }
+      52%, 100% { opacity: 1; }
+    }
+    @keyframes handyman-reduced-smoke {
+      0%, 51.999% { opacity: 0.8; }
+      52%, 100% { opacity: 0; }
+    }
+    @keyframes handyman-reduced-cast {
+      0%, 39.999%, 60%, 100% { opacity: 0; }
+      40%, 59.999% { opacity: 1; }
+    }
+    @keyframes handyman-reduced-rest {
+      0%, 39.999%, 60%, 100% { opacity: 1; }
+      40%, 59.999% { opacity: 0; }
+    }
+    @keyframes yeti-step {
+      0%, 8%, 16%, 20%, 66.667%, 80%, 84%, 92%, 100% { transform: translate(0, 0); }
+      4%, 12%, 88%, 96% { transform: translate(0, -2px); }
+      33.333%, 38%, 43%, 48%, 53%, 58%, 63% { transform: translate(-1px, -1px); }
+      35.5%, 40.5%, 45.5%, 50.5%, 55.5%, 60.5%, 65.5% { transform: translate(1px, 0); }
+    }
+    @keyframes yeti-roar {
+      0%, 33.332%, 66.667%, 100% { opacity: 0; }
+      33.333%, 66.666% { opacity: 1; }
+    }
+    @keyframes yeti-rest {
+      0%, 33.332%, 66.667%, 100% { opacity: 1; }
+      33.333%, 66.666% { opacity: 0; }
+    }
+    @keyframes yeti-reduced-roar {
+      0%, 22.221% { opacity: 0; }
+      22.222%, 100% { opacity: 1; }
+    }
+    @keyframes yeti-reduced-rest {
+      0%, 22.221% { opacity: 1; }
+      22.222%, 100% { opacity: 0; }
+    }
+    @keyframes yeti-worried {
+      0%, 29.999% { opacity: 0; }
+      30%, 100% { opacity: 1; }
+    }
+    @keyframes yeti-reduced-worried {
+      0%, 19.999% { opacity: 0; }
+      20%, 100% { opacity: 1; }
+    }
+    @keyframes mrs-claus-visit {
+      0% { opacity: 1; transform: translateX(82px); }
+      20%, 80% { opacity: 1; transform: translateX(0); }
+      100% { opacity: 1; transform: translateX(82px); }
+    }
+    @keyframes santa-mrs-claus-santa-visit {
+      0%, 100% { opacity: 1; transform: translateX(-66px); }
+      15%, 80% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes santa-mrs-claus-mrs-visit {
+      0%, 100% { opacity: 1; transform: translateX(82px); }
+      15%, 80% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes santa-mrs-claus-step {
+      0%, 7.5%, 15%, 16.5%, 19.5%, 22.5%, 38%, 42%, 46%, 80%, 90%, 100% { transform: translateY(0); }
+      3.75%, 11.25%, 85%, 95% { transform: translateY(-2px); }
+      18%, 21% { transform: translateY(-4px); }
+      36.5%, 40.5%, 44.5% { transform: translateY(-5px); }
+      37%, 41%, 45% { transform: translateY(-6px); }
+    }
+    @keyframes santa-mrs-claus-heart {
+      0%, 34.999%, 52%, 100% { opacity: 0; transform: translateY(0); }
+      35% { opacity: 1; transform: translateY(0); }
+      40% { opacity: 1; transform: translateY(-2px); }
+      45% { opacity: 1; transform: translateY(-4px); }
+      49% { opacity: 1; transform: translateY(-6px); }
+    }
+    @keyframes santa-mrs-claus-reduced-santa {
+      0%, 100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes santa-mrs-claus-reduced-mrs {
+      0%, 100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes santa-mrs-claus-reduced-heart {
+      0%, 19.999% { opacity: 0; }
+      20%, 100% { opacity: 1; }
+    }
+    @keyframes santa-krampus-santa-visit {
+      0%, 20%, 100% { opacity: 1; transform: translateX(-66px); }
+      33.333%, 85% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes santa-krampus-santa-step {
+      0%, 20%, 26%, 33.333%, 85%, 93%, 100% { transform: translateY(0); }
+      23%, 30%, 89%, 97% { transform: translateY(-2px); }
+    }
+    @keyframes santa-krampus-escape {
+      0% { opacity: 1; transform: translateX(120px); }
+      16.667%, 45% { opacity: 1; transform: translateX(0); }
+      55% { opacity: 1; transform: translateX(120px); }
+      55.001%, 100% { opacity: 0; transform: translateX(120px); }
+    }
+    @keyframes krampus-frightened-step {
+      0%, 8%, 16.667%, 34.999%, 45%, 49%, 53%, 100% { transform: translate(0, 0); }
+      4%, 12% { transform: translate(0, -2px); }
+      35%, 39%, 43% { transform: translate(0, -3px); }
+      37%, 41% { transform: translate(-2px, -3px); }
+      47%, 51%, 55% { transform: translate(0, -6px); }
+    }
+    @keyframes krampus-startled {
+      0%, 34.999%, 55%, 100% { opacity: 0; }
+      35%, 54.999% { opacity: 1; }
+    }
+    @keyframes krampus-reduced-exit {
+      0%, 54.999% { opacity: 1; }
+      55%, 100% { opacity: 0; }
+    }
+    @keyframes snowman-visit {
+      0% { opacity: 1; transform: translate(65px, 0); }
+      4% { transform: translate(52px, -8px); }
+      8% { transform: translate(39px, 0); }
+      12% { transform: translate(26px, -8px); }
+      16% { transform: translate(13px, 0); }
+      18% { transform: translate(6px, -7px); }
+      20%, 80% { opacity: 1; transform: translate(0, 0); }
+      84% { transform: translate(13px, -8px); }
+      88% { transform: translate(26px, 0); }
+      92% { transform: translate(39px, -8px); }
+      96% { transform: translate(52px, 0); }
+      100% { opacity: 1; transform: translate(65px, 0); }
+    }
+    @keyframes snowman-hat-tip {
+      0%, 30%, 64%, 100% { transform: none; }
+      40%, 53% { transform: translateY(-3px) rotate(-18deg); }
+    }
+    @keyframes snowman-arm-rest {
+      0%, 29%, 61%, 100% { opacity: 1; }
+      30%, 60% { opacity: 0; }
+    }
+    @keyframes snowman-arm-tip {
+      0%, 29%, 61%, 100% { opacity: 0; }
+      30%, 60% { opacity: 1; }
+    }
+    @keyframes visitor-step {
+      0%, 8%, 16%, 20%, 80%, 84%, 92%, 100% { transform: translateY(0); }
+      4%, 12%, 88%, 96% { transform: translateY(-2px); }
+    }
+    @keyframes flicker {
+      from { transform: translateX(-1px) scaleY(0.98); }
+      to { transform: translateX(1px) scaleY(1.03); }
+    }
+    @keyframes flicker-inner {
+      from { transform: translateX(1px) scaleY(1); }
+      to { transform: translateX(-1px) scaleY(0.93); }
+    }
+    @keyframes embers {
+      0% { opacity: 0.2; transform: translateY(3px); }
+      50% { opacity: 0.9; }
+      100% { opacity: 0; transform: translateY(-8px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flame-outer, .flame-inner, .embers,
+      .adding-log .manual-flare, .adding-log .hand, .adding-log .added-log,
+      .visiting-santa .visitor, .visiting-santa .santa-sprite,
+      .visiting-elf .elf-visitor, .visiting-elf .elf-sprite,
+      .visiting-reindeer .reindeer-visitor, .visiting-reindeer .reindeer-sprite,
+      .visiting-snowman .snowman-visitor, .visiting-snowman .snowman-hat,
+      .visiting-snowman .snowman-arm-rest, .visiting-snowman .snowman-arm-tip,
+      .visiting-traveler .traveler-visitor, .visiting-traveler .traveler-sprite,
+      .visiting-krampus .krampus-visitor, .visiting-krampus .krampus-sprite,
+      .visiting-carolers .carolers-visitor, .visiting-carolers .carolers-sprite,
+      .visiting-carolers .caroler-mouth-open,
+      .visiting-santa-krampus .visitor, .visiting-santa-krampus .santa-sprite,
+      .visiting-santa-krampus .krampus-visitor, .visiting-santa-krampus .krampus-sprite,
+      .visiting-yeti .yeti-visitor, .visiting-yeti .yeti-sprite,
+      .visiting-snowman-yeti .yeti-visitor, .visiting-snowman-yeti .yeti-sprite,
+      .visiting-snowman-yeti .snowman-visitor,
+      .visiting-krampus-yeti .yeti-visitor, .visiting-krampus-yeti .yeti-sprite,
+      .visiting-krampus-yeti .krampus-visitor, .visiting-krampus-yeti .krampus-sprite,
+      .visiting-krampus-yeti .krampus-turn, .visiting-krampus-yeti .yeti-turn,
+      .visiting-mrs-claus .mrs-claus-visitor, .visiting-mrs-claus .mrs-claus-sprite,
+      .visiting-scrooge .scrooge-visitor, .visiting-scrooge .scrooge-sprite,
+      .visiting-scrooge .scrooge-arms-rest, .visiting-scrooge .scrooge-arms-warm,
+      .visiting-scrooge .scrooge-hand-near, .visiting-scrooge .scrooge-hand-far,
+      .visiting-handyman .handyman-visitor, .visiting-handyman .handyman-sprite,
+      .visiting-handyman .handyman-head, .visiting-handyman .handyman-fireball,
+      .visiting-handyman .smoke-puff,
+      .visiting-handyman .manual-flare, .visiting-handyman.adding-log .manual-flare,
+      .visiting-child .child-visitor, .visiting-child .child-sprite,
+      .visiting-nutcracker .nutcracker-visitor, .visiting-nutcracker .nutcracker-sprite,
+      .visiting-santa-mrs-claus .santa-sprite, .visiting-santa-mrs-claus .mrs-claus-sprite { animation: none; }
+      .visiting-santa-mrs-claus .visitor { animation: santa-mrs-claus-reduced-santa 7.5s steps(1, end) both; }
+      .visiting-santa-mrs-claus .mrs-claus-visitor { animation: santa-mrs-claus-reduced-mrs 7.5s steps(1, end) both; }
+      .visiting-santa-mrs-claus .love-heart { animation: santa-mrs-claus-reduced-heart 7.5s steps(1, end) both; }
+      .visiting-yeti .yeti-roar { animation: yeti-reduced-roar 4.5s steps(1, end) both; }
+      .visiting-yeti .yeti-rest { animation: yeti-reduced-rest 4.5s steps(1, end) both; }
+      .visiting-snowman-yeti .yeti-worried { animation: yeti-reduced-worried 7.5s steps(1, end) both; }
+      .visiting-krampus-yeti .yeti-visitor { opacity: 1; transform: translateX(-18px); }
+      .visiting-krampus-yeti .krampus-visitor { opacity: 1; transform: translateX(18px); }
+      .visiting-krampus-yeti .yeti-head,
+      .visiting-krampus-yeti .krampus-head { animation: krampus-yeti-reduced-nod 7.5s steps(1, end) both; }
+      .visiting-santa-krampus .krampus-visitor { animation: krampus-reduced-exit 7.5s steps(1, end) both; }
+      .visiting-santa-krampus .krampus-startled { animation-duration: 7.5s; }
+      .adding-log .hand { opacity: 1; transform: translateX(-50px); }
+      .adding-log .added-log { opacity: 1; }
+      .visiting-santa .visitor, .visiting-elf .elf-visitor,
+      .visiting-reindeer .reindeer-visitor, .visiting-snowman .snowman-visitor,
+      .visiting-traveler .traveler-visitor, .visiting-krampus .krampus-visitor,
+      .visiting-carolers .carolers-visitor, .visiting-carolers .caroler-mouth-open,
+      .visiting-santa-krampus .visitor, .visiting-yeti .yeti-visitor,
+      .visiting-snowman-yeti .yeti-visitor, .visiting-snowman-yeti .snowman-visitor,
+      .visiting-mrs-claus .mrs-claus-visitor, .visiting-scrooge .scrooge-visitor,
+      .visiting-scrooge .scrooge-arms-warm { opacity: 1; }
+      .visiting-scrooge .scrooge-arms-rest { opacity: 0; }
+      .visiting-child .child-visitor { opacity: 1; }
+      .visiting-nutcracker .nutcracker-visitor { opacity: 1; }
+      .visiting-child .child-hands-cheeks, .visiting-child .child-rest { animation-delay: 1.5s; }
+      .visiting-child .child-mouth-open, .visiting-child .child-mouth-rest { animation-delay: 3.5s; }
+      .visiting-handyman .handyman-visitor { animation: handyman-reduced-visit 7.5s steps(1, end) both; }
+      .visiting-handyman .fire-light { animation: handyman-reduced-firelight 7.5s steps(1, end) both; }
+      .visiting-handyman .handyman-smoke { animation: handyman-reduced-smoke 7.5s steps(1, end) both; }
+      .visiting-handyman .smoke-puff { opacity: 0.5; }
+      .visiting-handyman .handyman-arm-cast { animation: handyman-reduced-cast 7.5s steps(1, end) both; }
+      .visiting-handyman .handyman-arm-rest { animation: handyman-reduced-rest 7.5s steps(1, end) both; }
+    }
+  </style>
+  <defs>
+    <clipPath id="campfire-original-bounds">
+      <path d="M0 0H160V160H0Z" />
+    </clipPath>
+    <path id="krampus-horn-spiral" d="M119 54V48H116V44H112V41H104V44H100V48H96V63H99V69H104V73H112V70H117V64H114V60H109V63H111" />
+    <g id="carolers-sheet-music">
+      <path fill="#51483e" d="M0 0H7V1H10V0H20V18H13V19H7V18H0Z" />
+      <path fill="#fbf1db" d="M1 2H7V3H9V17H7V16H1ZM11 2H19V16H13V17H11Z" />
+      <path fill="#c6b595" d="M9 3H11V18H9ZM2 5H8V6H2ZM2 9H8V10H2ZM12 5H18V6H12ZM12 9H18V10H12Z" />
+      <path fill="#51483e" d="M5 6H7V11H6V12H3V10H5ZM15 7H17V12H16V13H13V11H15ZM3 14H7V15H3ZM13 15H17V16H13Z" />
+    </g>
+  </defs>
+  <g clip-path="url(#campfire-original-bounds)">
+  <g class="campfire-artwork" transform="translate(80 155) scale(0.9) translate(-80 -155)">
+    <g class="fire-light">
+    <g class="embers" fill="#e99a54">
+      <rect x="51" y="34" width="3" height="3" />
+      <rect x="105" y="48" width="3" height="3" />
+      <rect x="92" y="20" width="2" height="2" />
+      <rect x="39" y="70" width="2" height="2" />
+      <rect x="117" y="77" width="2" height="2" />
+    </g>
+    <g transform="translate(0 115) scale(1 0.75) translate(0 -115)">
+      <g class="manual-flare">
+        <g class="flame-outer">
+          <path fill="#a83c25" d="M56 115H48V99H44V87H48V75H52V83H60V67H64V55H68V43H72V31H76V43H80V51H84V59H88V67H92V59H96V51H100V67H104V79H108V91H112V103H108V115Z" />
+          <path fill="#e7652e" d="M60 115H52V99H48V87H52V91H60V79H64V67H68V55H72V43H76V55H80V63H84V75H88V83H92V75H96V67H100V79H104V91H108V103H104V115Z" />
+        </g>
+        <g class="flame-inner">
+          <path fill="#f7a43d" d="M64 115H56V103H60V91H64V83H68V75H72V63H76V75H80V83H84V91H88V83H92V79H96V91H100V103H96V115Z" />
+          <path fill="#ffdb78" d="M68 115H64V103H68V95H72V87H76V79H80V91H84V99H88V95H92V103H96V115Z" />
+          <path fill="#fff0ae" d="M72 115V107H76V99H80V107H84V115Z" />
+        </g>
+      </g>
+    </g>
+    </g>
+    <g class="handyman-smoke" aria-hidden="true" fill="#939793">
+      <path class="smoke-puff" d="M75 110H81V106H85V100H81V96H75V100H71V106H75Z" />
+      <path class="smoke-puff" d="M85 108H91V104H95V98H91V94H85V98H81V104H85Z" />
+      <path class="smoke-puff" d="M65 112H71V108H75V102H71V98H65V102H61V108H65Z" />
+    </g>
+    <g transform="translate(80 115) scale(1.18 1.3) translate(-80 -115)">
+      <path fill="#48291f" d="M38 115H46V111H58V115H70V119H82V123H94V127H106V131H118V145H106V149H94V145H82V141H70V137H58V133H46V129H38Z" />
+      <path fill="#80503a" d="M42 115H54V119H66V123H78V127H90V131H102V135H114V145H106V145H94V141H82V137H70V133H58V129H46V125H42Z" />
+      <path fill="#b7794f" d="M54 115H62V119H54ZM70 121H78V124H70ZM86 127H94V130H86Z" />
+      <path fill="#69402c" d="M62 123H70V125H62ZM86 133H94V135H86Z" />
+      <g transform="translate(0 131) scale(1 1.5) translate(0 -131)">
+        <path fill="#48291f" d="M107 131H115V133H118V141H115V143H107V141H104V133H107Z" />
+        <path fill="#d49a66" d="M107 133H115V141H107V139H106V135H107Z" />
+        <path fill="#98603d" d="M109 134H113V135H115V139H113V140H109V139H107V135H109Z" />
+        <path fill="#efb87c" d="M110 136H113V138H110Z" />
+      </g>
+      <path fill="#48291f" d="M114 115H106V111H94V115H82V119H70V123H58V127H46V131H38V145H46V149H58V145H70V141H82V137H94V133H106V129H114Z" />
+      <path fill="#a36a48" d="M110 115H98V119H86V123H74V127H62V131H50V135H42V145H46V145H58V141H70V137H82V133H94V129H106V125H110Z" />
+      <path fill="#c38858" d="M54 131H62V135H54ZM74 125H82V127H74ZM90 119H98V121H90Z" />
+      <path fill="#69402c" d="M62 131H70V133H62ZM82 125H90V127H82Z" />
+      <g transform="translate(0 130) scale(1 1.5) translate(0 -130)">
+        <path fill="#48291f" d="M39 130H47V132H50V140H47V142H39V140H36V132H39Z" />
+        <path fill="#d49a66" d="M39 132H47V140H39V138H38V134H39Z" />
+        <path fill="#98603d" d="M41 133H45V134H47V138H45V139H41V138H39V134H41Z" />
+        <path fill="#efb87c" d="M42 135H45V137H42Z" />
+      </g>
+    </g>
+  </g>
+  <g class="visitor" aria-hidden="true">
+    <g class="santa-sprite">
+      <g transform="translate(29 155) scale(1.55 1.65) translate(-24 -155)">
+      <path fill="#35252a" d="M12 139H24V144H28V139H37V149H39V155H26V151H22V155H9V149H12Z" />
+      <path fill="#543b36" d="M11 149H22V152H11ZM28 149H37V152H28Z" />
+      <path fill="#846257" d="M12 149H19V150H12ZM29 149H35V150H29Z" />
+      <path fill="#692a2b" d="M16 111H34V114H38V118H41V123H44V127H45V136H43V140H41V144H38V146H13V144H10V141H8V137H6V128H7V124H10V119H13V114H16Z" />
+      <path fill="#b73932" d="M16 114H33V117H37V121H40V125H42V136H40V140H37V143H14V141H12V138H9V128H10V124H13V119H16Z" />
+      <path fill="#d45743" d="M17 120H34V122H38V126H40V132H38V135H35V137H16V135H13V132H11V127H13V123H17Z" />
+      <path fill="#e2785b" d="M18 124H23V126H18ZM31 124H35V126H31Z" />
+      <path fill="#d45743" d="M15 119H19V131H15ZM32 119H36V125H32Z" />
+      <path fill="#e2785b" d="M16 117H20V120H16ZM33 118H35V122H33Z" />
+      <path fill="#812f2e" d="M12 125H15V134H12ZM35 119H38V126H35Z" />
+      <path fill="#ce4c3a" d="M11 132H40V136H38V139H14V137H12V135H11Z" />
+      <path fill="#e77a5b" d="M16 134H22V136H16ZM30 134H35V136H30Z" />
+      <path fill="#9ea8b5" d="M10 139H41V142H39V145H13V143H11V141H10Z" />
+      <path fill="#f3efe3" d="M11 139H40V142H38V143H14V142H12V141H11Z" />
+      <path fill="#fffaf0" d="M13 140H23V141H13ZM29 140H38V141H29Z" />
+      <path fill="#35252a" d="M11 128H40V132H11Z" />
+      <path fill="#e5b968" d="M24 127H30V133H24Z" />
+      <path fill="#69402c" d="M26 129H28V131H26Z" />
+      <path fill="#fff1bc" d="M25 127H29V128H25Z" />
+      <path fill="#803136" d="M10 117H15V120H13V127H8V124H9V119H10ZM35 117H39V120H41V125H42V128H37V122H35Z" />
+      <path fill="#d45743" d="M10 120H14V125H9V122H10ZM36 119H38V122H40V126H36Z" />
+      <path fill="#e9866b" d="M11 120H13V123H11ZM37 120H39V123H37Z" />
+      <path fill="#8291a3" d="M9 126H15V133H8V128H9ZM36 126H42V133H36Z" />
+      <path fill="#f3efe3" d="M9 127H14V130H9ZM37 127H42V130H37Z" />
+      <path fill="#e4b458" d="M9 130H14V135H9ZM37 130H42V135H37Z" />
+      <path fill="#ffe19c" d="M10 130H13V132H10ZM38 130H41V132H38Z" />
+      <path fill="#694039" d="M15 94H34V98H38V109H35V119H18V115H14V108H12V99H15Z" />
+      <path fill="#e8b184" d="M17 97H33V100H36V107H33V112H19V109H16V100H17Z" />
+      <path fill="#f2c99e" d="M18 98H32V103H18ZM23 102H29V107H23Z" />
+      <path fill="#9eaebc" d="M13 96H18V100H16V105H18V109H14V107H12V99H13ZM33 96H37V99H39V107H37V110H33V105H35V100H33Z" />
+      <path fill="#f3f5ef" d="M14 97H17V100H16V105H17V108H14V105H13V100H14ZM34 97H37V100H38V105H37V108H34V105H35V100H34Z" />
+      <path fill="#fffdf3" d="M14 98H16V102H14ZM36 98H37V103H36Z" />
+      <path fill="#3e394b" d="M19 99H22V104H19ZM29 99H32V104H29Z" />
+      <path fill="#fff9ee" d="M20 99H22V101H20ZM30 99H32V101H30Z" />
+      <path fill="#c77264" d="M17 104H20V106H17ZM31 104H34V106H31Z" />
+      <path fill="#697b92" d="M14 104H18V108H22V107H29V108H34V104H37V113H35V119H32V124H29V128H22V125H18V121H15V116H12V109H14Z" />
+      <path fill="#b4c1cc" d="M15 107H19V110H23V109H28V110H33V107H36V112H33V119H30V123H27V126H23V123H20V120H17V116H15Z" />
+      <path fill="#f3f5ef" d="M17 109H21V112H24V110H28V112H32V109H34V113H32V118H29V122H26V124H23V121H20V117H18Z" />
+      <path fill="#d2dde0" d="M17 113H19V117H17ZM21 117H23V120H21ZM30 114H32V118H30ZM25 120H28V123H25Z" />
+      <path fill="#fffdf3" d="M22 106H25V108H27V106H30V108H34V110H30V112H27V110H25V112H22V110H18V108H22Z" />
+      <path fill="#e8b184" d="M24 103H28V106H24Z" />
+      <path fill="#f7d1aa" d="M25 103H28V104H25Z" />
+      <path fill="#692a2b" d="M10 92H13V86H17V80H24V76H31V80H35V85H39V95H10Z" />
+      <path fill="#b73932" d="M13 90H16V85H20V81H25V79H30V83H33V88H36V94H13Z" />
+      <path fill="#d45743" d="M19 84H23V81H27V84H23V87H19Z" />
+      <path fill="#ec8062" d="M21 83H26V85H21ZM17 87H20V89H17Z" />
+      <path fill="#812f2e" d="M30 83H33V88H35V91H31V87H30Z" />
+      <path fill="#8d9dae" d="M10 90H38V98H10Z" />
+      <path fill="#eff3ed" d="M11 91H37V95H11ZM7 88H13V94H7Z" />
+      <path fill="#b4c1cc" d="M7 93H12V96H7ZM12 95H36V97H12Z" />
+      <path fill="#fff9ee" d="M9 89H12V92H9ZM15 92H21V93H15ZM26 92H33V93H26Z" />
+      </g>
+    </g>
+  </g>
+  <g class="elf-visitor" aria-hidden="true">
+    <g class="elf-sprite">
+      <path fill="#342b29" d="M132 143H140V149H143V143H151V148H154V152H156V155H145V153H142V150H140V153H137V155H127V152H129V148H132Z" />
+      <path fill="#785640" d="M129 151H137V153H129ZM146 151H154V153H146Z" />
+      <path fill="#e9ddc9" d="M132 140H140V148H132ZM143 140H151V148H143Z" />
+      <path fill="#b13d37" d="M132 141H140V143H132ZM143 141H151V143H143ZM132 146H140V148H132ZM143 146H151V148H143Z" />
+      <path fill="#203c30" d="M133 120H150V123H153V128H156V135H153V140H151V144H131V140H129V135H126V128H129V123H133Z" />
+      <path fill="#357347" d="M133 123H150V126H152V132H154V135H151V140H132V137H130V132H128V129H131V125H133Z" />
+      <path fill="#57975c" d="M133 124H137V130H133ZM147 124H150V130H147ZM136 134H148V138H136Z" />
+      <path fill="#254937" d="M129 125H133V132H130V136H126V130H128V127H129ZM150 125H154V128H156V135H152V132H150Z" />
+      <path fill="#d9e3cb" d="M126 133H131V137H126ZM152 133H157V137H152Z" />
+      <path fill="#e2aa79" d="M127 136H131V140H127ZM152 136H156V140H152Z" />
+      <path fill="#543b32" d="M131 134H151V138H131Z" />
+      <path fill="#e7bf6b" d="M139 133H145V139H139Z" />
+      <path fill="#543b32" d="M141 135H143V137H141Z" />
+      <path fill="#e9ddc9" d="M133 121H137V124H140V126H143V124H147V121H150V124H147V127H144V129H139V127H136V125H133Z" />
+      <path fill="#593e32" d="M132 103H151V106H154V116H151V121H148V123H135V121H132V118H130V107H132Z" />
+      <path fill="#d99d72" d="M130 109H126V107H124V111H127V115H132ZM152 109H156V107H158V111H155V115H151Z" />
+      <path fill="#f1c39a" d="M133 106H150V109H153V116H150V120H147V122H136V120H133V117H131V110H133Z" />
+      <path fill="#a16b47" d="M132 106H135V109H137V108H140V106H148V109H151V112H153V107H151V104H133Z" />
+      <path fill="#d49a62" d="M134 105H140V107H137V109H135V108H134Z" />
+      <path fill="#3b3634" d="M135 111H137V114H135ZM148 111H150V114H148Z" />
+      <path fill="#fff5df" d="M136 111H137V112H136ZM149 111H150V112H149Z" />
+      <path fill="#d78676" d="M133 115H136V117H133ZM149 115H152V117H149Z" />
+      <path fill="#a65c52" d="M139 117H146V118H145V119H140V118H139Z" />
+      <path fill="#203c30" d="M132 102H134V98H137V95H140V92H143V90H147V93H149V97H152V101H154V106H131V104H132Z" />
+      <path fill="#357347" d="M134 101H136V98H139V95H142V93H146V96H148V99H150V103H153V105H133V103H134Z" />
+      <path fill="#75ad69" d="M140 96H143V94H145V96H143V98H140ZM136 100H139V102H136Z" />
+      <path fill="#d2dfc8" d="M131 102H154V107H131Z" />
+      <path fill="#fff5df" d="M132 102H153V104H132Z" />
+      <path fill="#b13d37" d="M151 99H155V103H151Z" />
+      <path fill="#f4d57d" d="M152 99H154V101H152Z" />
+    </g>
+  </g>
+  <g class="nutcracker-visitor" aria-hidden="true">
+    <g class="nutcracker-sprite">
+      <g transform="translate(138 155) scale(1.1) translate(-138 -155)">
+        <!-- Add 25.25 units below the shoulders for 25% more total height, preserving the head and hat. -->
+        <g class="nutcracker-body" transform="translate(0 155) scale(1 1.5611111111) translate(0 -155)">
+        <path fill="#29343c" d="M128 132H136V146H128ZM140 132H148V146H140Z" />
+        <path fill="#425565" d="M129 134H134V144H129ZM141 134H146V144H141Z" />
+        <path fill="#e4b458" d="M128 134H130V144H128ZM146 134H148V144H146Z" />
+        <path fill="#25252b" d="M126 142H136V155H122V151H126ZM140 142H150V151H154V155H140Z" />
+        <path fill="#45454c" d="M127 145H130V152H125V153H134V154H123V152H127ZM141 145H144V152H151V153H141Z" />
+        <path fill="#e4b458" d="M126 142H136V145H126ZM140 142H150V145H140Z" />
+        <path fill="#692a2b" d="M128 108H148V111H151V135H125V111H128Z" />
+        <path fill="#b73932" d="M129 110H147V113H149V133H127V113H129Z" />
+        <path fill="#d45743" d="M129 113H133V128H129ZM141 111H146V114H141Z" />
+        <path fill="#812f2e" d="M145 115H149V132H145Z" />
+        <path fill="#e4b458" d="M129 116H147V118H129ZM129 122H147V124H129ZM129 128H147V130H129Z" />
+        <path fill="#fff1bc" d="M129 116H132V118H129ZM144 116H147V118H144ZM129 122H132V124H129ZM144 122H147V124H144ZM129 128H132V130H129ZM144 128H147V130H144Z" />
+        <path fill="#25252b" d="M125 131H151V135H125Z" />
+        <path fill="#e4b458" d="M135 130H141V136H135Z" />
+        <path fill="#69402c" d="M137 132H139V134H137Z" />
+        <path fill="#692a2b" d="M121 112H128V130H126V135H120V116H121ZM148 112H155V116H156V135H150V130H148Z" />
+        <path fill="#b73932" d="M122 114H126V129H124V132H122ZM150 114H154V132H152V129H150Z" />
+        <path fill="#d45743" d="M122 116H124V126H122ZM150 116H152V126H150Z" />
+        <path fill="#b68a3e" d="M120 110H129V115H120ZM147 110H156V115H147Z" />
+        <path fill="#e4b458" d="M121 110H128V113H121ZM148 110H155V113H148Z" />
+        <path fill="#fff1bc" d="M122 110H127V111H122ZM149 110H154V111H149Z" />
+        <path fill="#e4b458" d="M120 130H126V134H120ZM150 130H156V134H150Z" />
+        <path fill="#8d9dae" d="M120 134H126V140H120ZM150 134H156V140H150Z" />
+        <path fill="#eff3ed" d="M121 134H125V139H121ZM151 134H155V139H151Z" />
+        </g>
+        <g class="nutcracker-head" transform="translate(0 -25.25)">
+        <path fill="#694039" d="M128 84H148V88H150V104H147V110H129V106H126V89H128Z" />
+        <path fill="#e8b184" d="M130 86H146V89H148V103H145V108H131V104H128V90H130Z" />
+        <path fill="#f2c99e" d="M131 88H145V93H131ZM135 96H141V100H135Z" />
+        <path fill="#8d9dae" d="M124 85H129V95H127V98H129V112H124V109H122V101H124ZM147 85H152V101H154V109H152V112H147V98H149V95H147Z" />
+        <path fill="#eff3ed" d="M125 86H128V93H126V98H128V103H125V108H124V102H123V100H125ZM148 86H151V100H153V107H151V102H149V98H150V94H148Z" />
+        <path fill="#fff9ee" d="M125 88H127V92H125ZM150 88H151V94H150ZM125 105H127V110H125ZM150 105H152V110H150Z" />
+        <path fill="#25252b" d="M131 90H136V92H131ZM141 90H146V92H141Z" />
+        <path fill="#fff9ee" d="M131 92H136V97H131ZM141 92H146V97H141Z" />
+        <path fill="#4a6f83" d="M131 93H134V97H131ZM141 93H144V97H141Z" />
+        <path fill="#25252b" d="M132 94H134V97H132ZM142 94H144V97H142Z" />
+        <path fill="#c77264" d="M129 98H132V101H129ZM144 98H147V101H144Z" />
+        <path fill="#25252b" d="M136 99H140V101H143V100H146V97H148V102H145V104H140V102H136V104H131V102H128V97H130V100H133V101H136Z" />
+        <path fill="#c98d68" d="M136 94H140V101H136Z" />
+        <path fill="#f7d1aa" d="M137 95H139V99H137Z" />
+        <path fill="#8d9dae" d="M132 109H144V113H142V117H139V120H136V117H133V113H132Z" />
+        <path fill="#eff3ed" d="M133 110H143V113H141V116H139V118H137V116H135V112H133Z" />
+        <g class="nutcracker-jaw">
+          <path fill="#694039" d="M131 103H145V113H131Z" />
+          <path fill="#e8b184" d="M132 104H144V112H132Z" />
+          <path fill="#a65c52" d="M133 104H143V105H133ZM133 110H143V111H133Z" />
+          <path fill="#25252b" d="M133 105H143V110H133Z" />
+          <path fill="#fff9ee" d="M134 105H142V108H134Z" />
+          <path fill="#b4c1cc" d="M136 105H137V108H136ZM139 105H140V108H139Z" />
+          <path fill="#c98d68" d="M133 112H143V113H133Z" />
+        </g>
+        </g>
+        <g class="nutcracker-hat" transform="translate(0 -25.25)">
+        <path fill="#25252b" d="M125 61H151V85H153V88H123V85H125Z" />
+        <path fill="#34343e" d="M127 63H149V82H127Z" />
+        <path fill="#45454c" d="M128 64H131V79H128Z" />
+        <path fill="#b68a3e" d="M125 61H151V64H125ZM124 81H152V86H124Z" />
+        <path fill="#e4b458" d="M126 61H150V63H126ZM125 82H151V84H125Z" />
+        <path fill="#fff1bc" d="M127 61H149V62H127ZM126 82H130V83H126Z" />
+        <path fill="#e4b458" d="M136 68H140V70H142V74H140V76H136V74H134V70H136Z" />
+        <path fill="#b73932" d="M137 70H139V74H137Z" />
+        <path fill="#692a2b" d="M136 54H140V56H142V61H134V56H136Z" />
+        <path fill="#d45743" d="M137 55H139V57H140V60H136V57H137Z" />
+        </g>
+      </g>
+    </g>
+  </g>
+  <g class="child-visitor" aria-hidden="true">
+    <g class="child-sprite">
+      <g transform="translate(137 155) scale(1.2) translate(-141 -155)">
+        <path fill="#29343c" d="M132 139H140V152H132ZM143 139H151V152H143Z" />
+        <path fill="#425565" d="M133 142H138V150H133ZM144 142H149V150H144Z" />
+        <path fill="#352b29" d="M131 150H140V155H128V152H131ZM143 150H152V152H154V155H143Z" />
+        <path fill="#785640" d="M130 152H138V153H130ZM145 152H152V153H145Z" />
+        <path fill="#203c30" d="M134 121H149V124H153V129H154V139H152V145H130V141H129V129H131V124H134Z" />
+        <path fill="#357347" d="M135 123H148V126H151V131H152V139H150V143H132V139H131V130H133V126H135Z" />
+        <path fill="#57975c" d="M134 126H138V137H134ZM144 139H150V141H144Z" />
+        <path fill="#254937" d="M131 139H151V143H131ZM134 133H139V137H134ZM145 133H150V137H145Z" />
+        <path fill="#b9b795" d="M141 125H142V143H141Z" />
+        <path fill="#e4b458" d="M143 128H144V130H143ZM143 134H144V136H143Z" />
+        <path fill="#e9ddc9" d="M134 121H139V125H141V127H138V125H134ZM144 121H149V125H145V127H142V125H144Z" />
+        <path fill="#674738" d="M134 100H149V103H152V118H149V122H146V124H137V122H134V119H131V105H134Z" />
+        <path fill="#f1c39a" d="M135 102H148V105H150V117H147V121H144V122H138V120H135V117H133V106H135Z" />
+        <path fill="#f8d7af" d="M136 104H147V109H136Z" />
+        <path fill="#c69a47" d="M132 102H150V105H151V112H148V106H144V104H141V107H137V105H135V112H132Z" />
+        <path fill="#f4d57d" d="M133 102H149V104H147V106H145V104H140V106H138V104H134V110H133Z" />
+        <path fill="#fff5df" d="M136 108H140V112H136ZM144 108H148V112H144Z" />
+        <path fill="#3b3634" d="M136 109H138V112H136ZM144 109H146V112H144Z" />
+        <path fill="#a16b47" d="M136 106H140V107H136ZM144 106H148V107H144Z" />
+        <path fill="#d78676" d="M134 113H137V115H134ZM147 113H150V115H147Z" />
+        <path fill="#d99d72" d="M140 112H143V114H140Z" />
+        <path fill="#692a2b" d="M134 98V94H137V90H146V92H149V95H151V99H153V104H130V99H132V98Z" />
+        <path fill="#b73932" d="M135 98V95H138V92H145V94H148V97H150V100H132V99H135Z" />
+        <path fill="#d45743" d="M137 95H139V99H137ZM142 93H144V99H142ZM147 97H149V100H147Z" />
+        <path fill="#812f2e" d="M130 99H153V104H130Z" />
+        <path fill="#d45743" d="M131 99H152V102H131Z" />
+        <path fill="#ec8062" d="M133 100H135V102H133ZM139 100H141V102H139ZM145 100H147V102H145Z" />
+        <path fill="#812f2e" d="M138 85H145V87H147V91H145V93H138V91H136V87H138Z" />
+        <path fill="#d45743" d="M139 86H144V88H146V90H144V92H139V90H137V88H139Z" />
+        <path fill="#ec8062" d="M139 87H142V89H139Z" />
+        <g class="child-mouth-rest">
+          <path fill="#a65c52" d="M139 117H144V118H139Z" />
+        </g>
+        <g class="child-rest">
+          <path fill="#203c30" d="M129 126H134V131H132V140H125V132H127V128H129ZM149 126H154V129H156V140H150V132H149Z" />
+          <path fill="#357347" d="M129 129H133V131H131V138H127V133H129ZM150 129H153V132H154V138H151V132H150Z" />
+          <path fill="#e9ddc9" d="M126 137H132V140H126ZM150 137H156V140H150Z" />
+          <path fill="#d99d72" d="M126 140H132V144H126ZM150 140H156V144H150Z" />
+          <path fill="#f1c39a" d="M127 140H131V142H127ZM151 140H155V142H151Z" />
+        </g>
+        <g class="child-mouth-open">
+          <path fill="#a65c52" d="M139 113H144V114H146V121H144V123H139V121H137V115H139Z" />
+          <path fill="#35252a" d="M139 115H144V121H139Z" />
+          <path fill="#fff5df" d="M140 114H143V116H140Z" />
+          <path fill="#d78676" d="M140 120H143V122H140Z" />
+        </g>
+        <g class="child-hands-cheeks">
+          <path fill="#203c30" d="M130 126H134V131H129V129H126V126H123V117H129V123H132ZM149 126H152V123H154V117H160V126H157V129H154V131H149Z" />
+          <path fill="#357347" d="M125 119H128V124H130V127H133V129H130V127H127V125H125ZM155 119H158V125H156V127H153V129H150V127H152V125H155Z" />
+          <path fill="#e9ddc9" d="M124 117H130V120H124ZM153 117H159V120H153Z" />
+          <path fill="#b47b57" d="M129 110H134V113H136V120H130V117H127V113H129ZM149 110H154V113H156V117H153V120H147V113H149Z" />
+          <path fill="#f1c39a" d="M130 111H133V114H135V119H131V116H128V114H130ZM150 111H153V114H155V116H152V119H148V114H150Z" />
+          <path fill="#f8d7af" d="M132 113H133V118H132ZM150 113H151V118H150Z" />
+        </g>
+      </g>
+    </g>
+  </g>
+  <g class="reindeer-visitor" aria-hidden="true">
+    <g class="reindeer-sprite">
+      <g transform="translate(162 0) scale(-1 1)">
+        <path fill="#493127" d="M118 66V52H113V48H109V44H106V37H103V30H108V36H111V40H115V33H113V25H118V33H120V43H123V49H125V66ZM130 66V48H133V42H136V34H140V28H145V25H149V30H145V33H141V38H138V43H142V40H147V35H152V40H149V44H144V48H138V66Z" />
+        <path fill="#c18a57" d="M120 62V50H116V46H112V42H109V35H107V31H105V37H108V43H111V46H115V50H119V62ZM133 62V49H136V44H140V40H143V37H147V33H148V29H146V32H142V35H139V40H136V45H133V50ZM139 44H144V41H148V38H150V40H147V43H143V46H139Z" />
+        <path fill="#f1c48b" d="M115 27H117V34H115ZM146 26H148V29H146ZM105 31H107V35H105ZM149 36H151V39H149Z" />
+        <path fill="#503129" d="M121 124H133V141H131V150H133V155H119V152H117V146H119V135H118V128H121ZM140 124H153V137H151V148H155V155H141V152H138V145H140V136H138V129H140Z" />
+        <path fill="#96603e" d="M122 127H130V139H128V148H121V138H120V130H122ZM143 127H150V136H148V148H142V137H141V130H143Z" />
+        <path fill="#3c2b27" d="M118 149H132V155H119V153H117V151H118ZM140 149H152V151H155V155H141V153H139V151H140Z" />
+        <path fill="#80574a" d="M120 150H129V152H120ZM142 150H150V152H142Z" />
+        <path fill="#503129" d="M123 95H149V98H155V103H159V127H157V133H153V137H125V133H120V127H117V105H120V100H123Z" />
+        <path fill="#a96c44" d="M124 99H148V102H153V106H156V124H154V129H150V132H126V129H123V124H120V107H123V102H124Z" />
+        <path fill="#c98957" d="M129 100H146V103H151V107H154V119H151V123H146V126H129V123H125V119H123V108H125V103H129Z" />
+        <path fill="#e2aa73" d="M130 103H143V106H147V110H149V116H146V120H140V122H130V119H127V114H126V108H128V105H130Z" />
+        <path fill="#e6c18d" d="M125 119H130V123H146V121H150V126H147V130H130V127H127V124H125Z" />
+        <path fill="#885536" d="M151 99H155V102H158V107H155V105H152Z" />
+        <path fill="#503129" d="M116 80H135V84H139V98H137V113H134V123H130V128H120V124H116V115H113V103H112V87H116Z" />
+        <path fill="#af7349" d="M117 84H133V87H136V98H134V111H131V120H128V123H122V119H119V111H117V101H115V89H117Z" />
+        <path fill="#e6bf8b" d="M118 96H125V99H130V104H132V112H130V119H127V122H123V118H120V110H118Z" />
+        <path fill="#503129" d="M115 70H111V67H106V63H103V67H105V73H109V77H115ZM136 70H141V67H146V63H149V67H147V73H143V77H136Z" />
+        <path fill="#c98b5b" d="M111 69H108V67H106V69H108V72H112V74H115V72H111ZM138 71H142V69H146V67H147V69H145V72H141V74H138Z" />
+        <path fill="#503129" d="M116 63H134V66H138V70H141V84H138V91H135V96H130V99H118V96H113V93H108V90H103V85H101V79H104V74H109V70H113V66H116Z" />
+        <path fill="#bd7d4d" d="M116 67H133V70H137V74H138V83H136V89H132V93H128V95H119V92H114V89H109V87H105V83H105V79H108V76H112V72H116Z" />
+        <path fill="#dea16a" d="M117 69H130V72H134V76H135V82H133V87H129V90H122V88H118V85H115V80H114V75H117Z" />
+        <path fill="#f1c28e" d="M108 82H115V84H120V88H124V92H119V91H114V88H109V87H106V84H108Z" />
+        <path fill="#3d2927" d="M119 75H124V81H119Z" />
+        <path fill="#fff6e5" d="M120 75H123V78H120Z" />
+        <path fill="#995d3f" d="M114 87H119V89H114ZM119 90H125V92H119Z" />
+        <path fill="#742827" d="M102 78H108V80H111V86H109V89H102V87H99V81H102Z" />
+        <path fill="#d93a33" d="M102 80H108V82H110V86H108V88H102V86H100V82H102Z" />
+        <path fill="#ff8268" d="M102 80H106V82H102Z" />
+        <path fill="#fff0bd" d="M102 80H104V81H102Z" />
+      </g>
+    </g>
+  </g>
+  <g class="snowman-visitor" aria-hidden="true">
+    <g class="snowman-sprite">
+      <path fill="#60463b" d="M118 103H111V99H106V95H103V90H99V93H101V98H104V101H108V105H113V109H118Z" />
+      <path fill="#a87852" d="M116 104H112V101H108V98H105V94H103V96H105V100H109V103H113V106H116Z" />
+      <path fill="#60463b" d="M103 96H99V93H97V89H100V91H103ZM107 99H103V95H105V91H108V96H107Z" />
+      <g class="snowman-arm-rest">
+        <path fill="#60463b" d="M148 102H153V98H156V92H159V99H157V103H154V108H148Z" />
+        <path fill="#a87852" d="M150 103H153V100H156V96H158V99H156V102H153V106H150Z" />
+      </g>
+      <g class="snowman-arm-tip">
+        <path fill="#60463b" d="M148 105H153V99H156V92H158V78H156V70H153V64H149V61H146V64H149V68H151V73H153V82H152V91H150V96H147Z" />
+        <path fill="#a87852" d="M150 101H152V96H154V91H155V78H153V72H151V67H149V64H147V63H149V65H152V70H154V76H157V90H155V97H153V103H150Z" />
+      </g>
+      <path fill="#65798b" d="M119 96H146V99H151V103H155V110H158V139H156V146H152V150H147V154H119V152H113V149H109V144H106V138H104V114H106V107H110V102H114V99H119Z" />
+      <path fill="#b9c9d1" d="M119 100H145V102H150V106H153V111H155V138H153V144H149V148H145V151H120V149H115V146H112V142H109V137H107V115H109V109H112V105H116V102H119Z" />
+      <path fill="#e7efec" d="M119 101H141V104H147V108H150V113H152V135H150V141H147V145H142V148H121V146H116V142H113V137H111V116H113V110H116V106H119Z" />
+      <path fill="#fffaf0" d="M121 104H137V107H142V111H145V116H147V129H145V134H142V138H137V141H122V138H118V134H116V129H115V117H117V111H120V107H121Z" />
+      <path fill="#d0dce0" d="M113 136H116V140H120V143H125V145H141V143H146V139H149V135H151V140H148V145H144V148H120V146H116V143H113Z" />
+      <path fill="#65798b" d="M120 59H143V62H148V66H151V72H153V88H151V94H148V98H143V102H120V99H115V96H112V92H110V86H109V74H111V68H114V64H118V61H120Z" />
+      <path fill="#b9c9d1" d="M120 63H142V65H146V68H149V73H150V87H148V92H145V96H141V99H121V96H117V93H115V89H113V85H112V75H114V70H117V66H120Z" />
+      <path fill="#f3f6ee" d="M121 65H140V67H145V70H147V75H148V85H146V90H143V94H139V96H122V94H119V91H117V87H116V76H118V71H121Z" />
+      <path fill="#fffdf3" d="M122 67H136V69H140V72H143V76H144V82H142V87H139V90H124V88H121V85H119V78H120V72H122Z" />
+      <path fill="#3b4148" d="M120 75H125V81H120ZM137 75H142V81H137Z" />
+      <path fill="#9ba8ac" d="M121 75H123V77H121ZM138 75H140V77H138Z" />
+      <path fill="#9c482b" d="M126 81H133V85H129V87H117V85H111V83H117V82H126Z" />
+      <path fill="#ed873b" d="M126 82H131V84H127V85H117V84H114V83H126Z" />
+      <path fill="#ffb05e" d="M119 83H127V84H119Z" />
+      <path fill="#606b70" d="M122 89H124V91H122ZM127 91H129V93H127ZM132 91H134V93H132ZM137 89H139V91H137Z" />
+      <path fill="#803532" d="M115 96H120V98H143V96H149V103H147V107H140V110H119V108H115V105H113V99H115Z" />
+      <path fill="#bd493c" d="M116 98H121V100H142V98H147V103H144V105H120V104H116Z" />
+      <path fill="#e27a5c" d="M118 99H124V101H118ZM130 100H140V102H130ZM143 99H146V101H143Z" />
+      <path fill="#803532" d="M137 103H146V107H148V121H146V130H143V133H137V130H135V108H137Z" />
+      <path fill="#c65342" d="M138 106H144V109H146V120H144V127H142V130H138V127H137V110H138Z" />
+      <path fill="#ed9674" d="M139 108H142V125H139ZM139 128H141V130H139Z" />
+      <path fill="#343a40" d="M125 110H130V115H125ZM125 122H130V127H125ZM125 134H130V139H125Z" />
+      <path fill="#89979c" d="M126 110H128V112H126ZM126 122H128V124H126ZM126 134H128V136H126Z" />
+      <g class="snowman-hat">
+        <path fill="#303036" d="M117 25H144V28H147V58H153V64H109V58H115V28H117Z" />
+        <path fill="#4a4b52" d="M118 28H142V30H144V58H150V61H112V60H118Z" />
+        <path fill="#666b70" d="M119 29H123V53H119ZM124 29H140V31H124ZM114 59H147V61H114Z" />
+        <path fill="#8b3935" d="M117 49H145V57H117Z" />
+        <path fill="#c45846" d="M119 50H143V54H119Z" />
+        <path fill="#e89c78" d="M120 50H128V51H120ZM132 50H140V51H132Z" />
+      </g>
+    </g>
+  </g>
+  <g class="traveler-visitor" aria-hidden="true">
+    <g class="traveler-sprite">
+      <path fill="#3c3537" d="M17 145H29V150H35V145H45V150H47V155H34V153H30V155H15V151H17Z" />
+      <path fill="#75665b" d="M17 151H27V153H17ZM35 151H44V153H35Z" />
+      <path fill="#403f48" d="M24 80H40V83H45V88H48V95H50V118H52V134H54V151H49V154H17V151H13V136H15V120H16V97H18V90H21V84H24Z" />
+      <path fill="#696c72" d="M24 84H40V87H44V92H46V99H47V119H49V135H51V150H47V152H19V149H17V136H18V121H19V98H21V91H24Z" />
+      <path fill="#858991" d="M25 86H34V92H30V102H29V122H27V141H25V150H20V146H19V136H21V119H22V99H23V92H25ZM38 88H41V91H44V99H43V115H42V130H44V147H48V150H39V144H37V128H36V112H35V99H38Z" />
+      <path fill="#9da2a4" d="M24 91H27V107H25V121H23V137H21V126H22V104H23V95H24ZM39 96H41V112H39Z" />
+      <path fill="#51535d" d="M30 117H34V135H33V149H30ZM43 120H46V137H48V147H45V138H43Z" />
+      <path fill="#47444a" d="M22 84H27V90H31V94H35V90H39V84H43V91H40V96H35V99H31V97H27V94H23V90H22Z" />
+      <path fill="#80929a" d="M24 87H27V91H31V94H35V92H39V88H41V91H38V95H35V97H31V95H27V92H24Z" />
+      <path fill="#c6a876" d="M31 94H36V99H31Z" />
+      <path fill="#e9d39f" d="M32 94H35V96H32Z" />
+      <path fill="#403f48" d="M20 88H24V95H22V108H19V116H14V112H13V106H15V97H17V91H20ZM41 88H45V92H48V99H50V110H47V115H42V109H43V100H41Z" />
+      <path fill="#858991" d="M19 93H22V100H20V109H18V113H15V108H17V99H18V94H19ZM43 93H45V98H47V107H46V111H43V107H44V99H43Z" />
+      <path fill="#5b3b2b" d="M6 52H12V55H14V61H12V85H11V110H10V155H5V111H6V84H7V63H5V56H6Z" />
+      <path fill="#a16b42" d="M7 55H10V58H12V61H10V85H9V110H8V152H7V110H8V85H9V62H7Z" />
+      <path fill="#d1a26a" d="M7 56H9V59H7ZM9 67H10V78H9ZM8 114H9V127H8ZM7 138H8V146H7Z" />
+      <path fill="#805444" d="M9 102H15V104H17V111H15V114H10V112H8V105H9Z" />
+      <path fill="#d8a27c" d="M10 104H14V106H15V110H13V112H10V110H9V106H10Z" />
+      <path fill="#f3c7a0" d="M10 104H13V106H10ZM10 108H13V109H10Z" />
+      <path fill="#60463e" d="M26 38H38V40H42V44H44V51H45V64H43V70H40V74H37V77H27V74H23V71H21V66H19V51H20V46H22V42H26Z" />
+      <path fill="#d9a482" d="M26 41H37V43H40V46H42V52H43V63H41V68H38V72H35V74H28V72H25V69H23V65H22V52H23V47H25V43H26Z" />
+      <path fill="#f1c5a0" d="M27 42H36V44H39V47H40V52H41V60H39V65H36V68H28V66H26V63H24V52H25V47H27Z" />
+      <path fill="#ffe0bd" d="M28 43H35V45H37V47H29V49H26V47H27V44H28Z" />
+      <path fill="#a67968" d="M24 54H29V55H24ZM35 54H40V55H35ZM24 63H27V65H24ZM38 63H41V65H38Z" />
+      <path fill="#f1f1e8" d="M23 52H29V54H23ZM35 52H41V54H35Z" />
+      <path fill="#3e3940" d="M25 55H28V59H25ZM36 55H39V59H36Z" />
+      <path fill="#fff5df" d="M26 55H28V57H26ZM37 55H39V57H37Z" />
+      <path fill="#bd826d" d="M31 57H34V64H36V66H30V64H31Z" />
+      <path fill="#e6b18c" d="M32 58H34V63H32Z" />
+      <path fill="#8d9ba4" d="M25 65H29V67H35V65H39V69H41V76H39V84H37V97H35V109H33V116H30V111H28V99H26V85H24V77H23V70H25Z" />
+      <path fill="#d2dde0" d="M26 68H30V70H34V68H38V72H39V76H37V84H35V97H34V108H32V113H31V108H30V98H28V84H26V76H25V71H26Z" />
+      <path fill="#fffdf3" d="M27 68H30V70H34V68H37V71H35V74H34V90H33V104H32V109H31V101H30V89H29V75H27V72H26V70H27Z" />
+      <path fill="#fffdf3" d="M25 65H29V67H32V68H35V67H39V65H40V68H37V70H34V69H31V70H28V69H25Z" />
+    </g>
+  </g>
+  <g class="scrooge-visitor" aria-hidden="true">
+    <g class="scrooge-sprite">
+      <g transform="translate(17 155) scale(1.55 1.65) translate(-24 -155)">
+        <path fill="#1d1a1f" d="M14 151H21V153H23V155H13V152H14ZM25 151H31V152H33V155H24V152H25Z" />
+        <path fill="#4a444d" d="M15 152H18V153H15ZM26 152H29V153H26Z" />
+        <path fill="#262229" d="M16 144H21V152H16ZM25 144H30V152H25Z" />
+        <path fill="#5b5560" d="M17 144H20V151H17ZM26 144H29V151H26Z" />
+        <path fill="#262229" d="M18 105H30V107H33V110H35V116H34V128H35V138H36V147H8V140H9V128H10V118H9V112H11V109H14V107H18Z" />
+        <path fill="#3d3846" d="M19 106H29V108H32V111H34V117H33V129H34V139H35V146H9V141H10V129H11V119H10V113H12V110H15V108H19Z" />
+        <path fill="#57505f" d="M12 111H15V124H13V139H11V125H12Z" />
+        <path fill="#2e2a35" d="M25 110H26V146H25ZM9 144H35V146H9Z" />
+        <path fill="#8a7a5a" d="M27 118H28V119H27ZM27 126H28V127H27ZM27 134H28V135H27Z" />
+        <path fill="#353d33" d="M16 103H32V109H29V119H24V109H16Z" />
+        <path fill="#4f5a4b" d="M17 104H31V108H28V118H25V108H17Z" />
+        <path fill="#6b7866" d="M18 105H30V106H18ZM26 109H27V116H26Z" />
+        <path fill="#353d33" d="M24 119H25V120H24ZM26 119H27V120H26ZM28 119H29V120H28Z" />
+        <path fill="#262229" d="M18 87H29V89H31V95H34V99H32V101H31V104H28V106H21V104H18V101H16V90H18Z" />
+        <path fill="#e2c4a2" d="M19 88H29V90H30V96H33V98H31V100H30V103H27V105H22V103H19V100H17V91H19Z" />
+        <path fill="#c49c7c" d="M19 93H21V97H19ZM27 99H29V101H27ZM21 98H22V100H21ZM30 98H32V99H30Z" />
+        <path fill="#d08a78" d="M31 96H33V98H31Z" />
+        <path fill="#b9b5b0" d="M16 88H19V101H16Z" />
+        <path fill="#dedad3" d="M17 89H18V95H17Z" />
+        <path fill="#8f8a85" d="M21 91H23V92H21ZM23 92H25V93H23ZM27 92H29V93H27ZM29 91H30V92H29Z" />
+        <path fill="#262229" d="M23 94H24V96H23ZM27 94H28V96H27Z" />
+        <path fill="#7a4a44" d="M24 101H28V102H24ZM23 102H24V103H23ZM28 102H29V103H28Z" />
+        <path fill="#1f1c22" d="M17 77H29V86H31V89H14V86H17Z" />
+        <path fill="#4a4250" d="M17 83H29V85H17Z" />
+        <path fill="#3a3540" d="M18 78H20V83H18ZM15 86H22V87H15Z" />
+        <g class="scrooge-arms-rest">
+          <path fill="#262229" d="M28 109H33V112H34V123H29V112H28Z" />
+          <path fill="#3d3846" d="M29 110H32V113H33V122H30V113H29Z" />
+          <path fill="#5b3b2b" d="M32 119H38V121H32ZM34 121H36V155H34Z" />
+          <path fill="#8a5f40" d="M35 122H36V154H35Z" />
+          <path fill="#262229" d="M31 120H35V124H31Z" />
+          <path fill="#e2c4a2" d="M32 121H34V123H32Z" />
+        </g>
+        <g class="scrooge-arms-warm">
+          <g class="scrooge-hand-far">
+            <path fill="#262229" d="M43 118H47V119H48V125H44V124H43Z" />
+            <path fill="#d2ad8b" d="M44 119H47V124H44Z" />
+          </g>
+          <path fill="#262229" d="M28 109H34V111H38V113H42V120H37V118H33V117H29V113H28Z" />
+          <path fill="#3d3846" d="M29 110H33V112H37V114H41V119H38V117H33V116H30V113H29Z" />
+          <path fill="#2e2a35" d="M39 114H41V119H39Z" />
+          <g class="scrooge-hand-near">
+            <path fill="#262229" d="M41 112H45V113H46V121H42V120H41Z" />
+            <path fill="#e2c4a2" d="M42 113H45V120H42Z" />
+            <path fill="#c49c7c" d="M43 113H44V116H43Z" />
+          </g>
+          <path fill="#5b3b2b" d="M33 108H38V110H39V113H37V110H35V111H33ZM37 113H39V155H37Z" />
+          <path fill="#8a5f40" d="M38 114H39V154H38Z" />
+        </g>
+      </g>
+    </g>
+  </g>
+  <g class="handyman-visitor" aria-hidden="true">
+    <g class="handyman-sprite">
+      <g transform="translate(24 155) scale(1.6 1.55) translate(-24 -155)">
+        <path fill="#3a2a22" d="M10 149H22V155H8V151H10ZM26 149H38V151H40V155H26Z" />
+        <path fill="#5c4436" d="M11 150H16V151H11ZM29 150H34V151H29Z" />
+        <path fill="#2b2024" d="M11 136H23V149H11ZM25 136H37V149H25Z" />
+        <path fill="#b73932" d="M12 136H22V148H12ZM26 136H36V148H26Z" />
+        <path fill="#812f2e" d="M20 137H22V148H20ZM34 137H36V148H34Z" />
+        <path fill="#2b2024" d="M14 108H34V110H38V114H40V132H39V137H9V132H8V114H10V110H14Z" />
+        <path fill="#eff3ed" d="M15 109H33V111H37V115H39V131H38V136H10V131H9V115H11V111H15Z" />
+        <path fill="#fff9ee" d="M12 113H15V120H12Z" />
+        <path fill="#b73932" d="M16 116H32V126H38V136H10V126H16Z" />
+        <path fill="#d45743" d="M17 116H20V125H17Z" />
+        <path fill="#812f2e" d="M10 126H38V127H10ZM19 118H29V124H19Z" />
+        <path fill="#d45743" d="M20 119H28V123H20Z" />
+        <path fill="#b73932" d="M15 109H18V116H15ZM30 109H33V116H30Z" />
+        <path fill="#e4b458" d="M16 117H18V119H16ZM30 117H32V119H30Z" />
+        <g class="handyman-head">
+        <path fill="#2b2024" d="M15 88H33V90H35V93H37V104H35V107H32V109H16V107H13V104H11V93H13V90H15Z" />
+        <path fill="#e8b184" d="M16 89H32V91H34V94H36V103H34V106H31V108H17V106H14V103H12V94H14V91H16Z" />
+        <path fill="#c98d68" d="M11 97H13V101H11ZM35 97H37V101H35Z" />
+        <path fill="#4a2c1e" d="M13 92H16V99H13ZM32 92H35V99H32ZM18 94H22V95H18ZM26 94H30V95H26Z" />
+        <path fill="#fff9ee" d="M18 95H22V99H18ZM26 95H30V99H26Z" />
+        <path fill="#2b2024" d="M20 96H22V99H20ZM28 96H30V99H28Z" />
+        <path fill="#7a3b33" d="M21 106H27V107H21Z" />
+        <path fill="#4a2c1e" d="M15 102H33V104H34V106H30V105H26V104H22V105H18V106H14V104H15Z" />
+        <path fill="#6b4029" d="M17 102H21V103H17ZM27 102H31V103H27Z" />
+        <path fill="#c98d68" d="M21 98H27V99H28V103H20V99H21Z" />
+        <path fill="#eea582" d="M22 99H26V100H27V102H21V100H22Z" />
+        <path fill="#f7c6a6" d="M23 99H25V100H23Z" />
+        <g transform="translate(0 -4)">
+          <path fill="#692a2b" d="M10 92H13V86H17V80H24V76H31V80H35V85H39V95H10Z" />
+          <path fill="#b73932" d="M13 90H16V85H20V81H25V79H30V83H33V88H36V94H13Z" />
+          <path fill="#d45743" d="M19 84H23V81H27V84H23V87H19Z" />
+          <path fill="#ec8062" d="M21 83H26V85H21ZM17 87H20V89H17Z" />
+          <path fill="#812f2e" d="M30 83H33V88H35V91H31V87H30Z" />
+          <path fill="#8d9dae" d="M10 90H38V98H10Z" />
+          <path fill="#eff3ed" d="M11 91H37V95H11ZM7 88H13V94H7Z" />
+          <path fill="#b4c1cc" d="M7 93H12V96H7ZM12 95H36V97H12Z" />
+          <path fill="#fff9ee" d="M9 89H12V92H9ZM15 92H21V93H15ZM26 92H33V93H26Z" />
+        </g>
+        </g>
+        <g class="handyman-arm-cast">
+          <path fill="#2b2024" d="M34 97H40V112H34Z" />
+          <path fill="#eff3ed" d="M35 98H39V111H35Z" />
+          <path fill="#2b2024" d="M33 91H41V99H33Z" />
+          <path fill="#7a4f30" d="M34 92H40V98H34Z" />
+          <path fill="#9c6a43" d="M35 93H37V94H35Z" />
+        </g>
+        <path fill="#2b2024" d="M6 111H12V126H6ZM5 124H12V131H5Z" />
+        <path fill="#eff3ed" d="M7 112H11V125H7Z" />
+        <path fill="#7a4f30" d="M6 125H11V130H6Z" />
+        <path fill="#9c6a43" d="M7 126H9V127H7Z" />
+        <g class="handyman-arm-rest">
+          <path fill="#2b2024" d="M36 111H42V126H36ZM36 124H43V131H36Z" />
+          <path fill="#eff3ed" d="M37 112H41V125H37Z" />
+          <path fill="#7a4f30" d="M37 125H42V130H37Z" />
+          <path fill="#9c6a43" d="M38 126H40V127H38Z" />
+        </g>
+      </g>
+    </g>
+  </g>
+  <g class="handyman-fireball" aria-hidden="true">
+    <g transform="scale(1.5)">
+    <path fill="#a83c25" d="M-9 -10H-5V-7H1V-5H5V-2H8V4H5V7H-2V5H-5V1H-7V-4H-9Z" />
+    <path fill="#e7652e" d="M-6 -7H-3V-4H2V-2H5V4H2V5H-2V2H-4V-2H-6Z" />
+    <path fill="#f7a43d" d="M-2 -3H2V-1H5V3H2V5H-1V3H-3V0H-2Z" />
+    <path fill="#fff0ae" d="M0 -1H3V3H0Z" />
+    </g>
+  </g>
+  </g>
+  <g class="krampus-visitor" aria-hidden="true">
+    <g class="krampus-sprite">
+      <g class="krampus-turn">
+      <g transform="translate(138 155) scale(1.5625) translate(-138 -155)">
+      <path fill="#30282d" d="M146 115H152V122H156V136H153V142H146V139H143V134H147V138H150V134H152V125H149V121H146Z" />
+      <path fill="#806052" d="M150 123H152V126H154V134H152V138H148V136H151V126H150Z" />
+      <path fill="#30282d" d="M114 122H129V137H126V146H129V155H111V152H108V147H112V137H111V128H114ZM136 122H149V134H147V146H152V155H134V152H132V145H135V136H133V128H136Z" />
+      <path fill="#594542" d="M116 126H125V136H122V146H115V137H114V130H116ZM138 126H146V133H143V146H138V136H136V130H138Z" />
+      <path fill="#94735a" d="M115 147H125V150H127V153H112V150H115ZM137 147H146V150H150V153H136V150H137Z" />
+      <path fill="#3c3031" d="M119 148H121V155H119ZM141 148H143V155H141Z" />
+      <path fill="#30282d" d="M118 79H141V82H147V87H151V99H149V115H152V124H148V131H143V128H138V133H130V130H124V133H118V129H111V122H108V112H110V95H112V86H118Z" />
+      <path fill="#594542" d="M119 83H139V86H144V91H147V100H145V115H148V123H144V128H140V125H136V129H132V126H125V129H121V125H115V120H112V112H114V96H116V88H119Z" />
+      <path fill="#796057" d="M121 85H133V89H138V94H141V105H138V115H134V120H126V117H122V110H118V99H119V90H121Z" />
+      <path fill="#a17a60" d="M121 89H125V94H123V99H120ZM130 91H134V98H132V103H129V98H130ZM124 106H127V113H125V116H122V111H124Z" />
+      <path fill="#3e3234" d="M116 101H119V110H122V119H125V125H122V121H118V114H115ZM140 105H144V114H142V122H139V126H136V122H138V114H140ZM129 117H132V125H129Z" />
+      <g class="krampus-sack">
+        <path fill="#30282d" d="M149 112H159V115H157V121H160V125H162V131H164V141H162V146H158V149H145V147H141V143H139V135H141V129H144V124H147V120H149V116H147V113H149Z" />
+        <path fill="#805b3d" d="M150 115H156V122H158V126H160V132H162V140H160V145H157V147H146V145H143V141H141V136H143V130H146V126H149V121H151V117H150Z" />
+        <path fill="#b88a55" d="M149 126H156V129H159V134H160V140H157V144H147V142H144V136H146V131H149Z" />
+        <path fill="#d0a063" d="M149 128H153V130H150V133H148V139H145V134H147V130H149ZM149 141H155V143H149Z" />
+        <path fill="#60432f" d="M154 126H156V131H158V139H156V133H154ZM143 140H146V143H149V145H145V144H143ZM159 132H161V134H159ZM160 136H162V138H160ZM158 141H160V143H158Z" />
+        <path fill="#b88a55" d="M149 113H157V115H154V119H152V115H149Z" />
+        <path fill="#dfbf7d" d="M148 121H158V124H148ZM158 120H162V123H159V125H161V129H159V126H157V123H158Z" />
+        <path fill="#805b3d" d="M159 121H161V122H159Z" />
+      </g>
+      <path fill="#30282d" d="M114 87H119V96H116V109H112V119H107V116H103V107H105V96H109V90H114ZM143 87H148V91H152V100H155V114H151V120H146V116H143V108H145V101H142Z" />
+      <path fill="#796057" d="M111 94H115V98H113V108H110V115H107V108H108V100H110ZM146 94H149V100H152V111H150V116H147V110H148V102H145Z" />
+      <path fill="#a55246" d="M105 113H111V117H113V123H110V127H104V124H102V118H105ZM147 115H153V120H155V124H152V128H146V124H144V120H147Z" />
+      <path fill="#d88865" d="M106 116H109V122H106ZM104 120H106V124H104ZM148 118H151V124H148Z" />
+      <g class="krampus-head">
+      <g id="krampus-horn" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+        <use href="#krampus-horn-spiral" stroke="#30282d" stroke-width="10" />
+        <use href="#krampus-horn-spiral" stroke="#bba17b" stroke-width="6" />
+        <path stroke="#f3ddb0" stroke-width="2" d="M115 47V45H111V42H105V45H101V49H97V61M100 68H105V72H111V69H115V65M110 61V62" />
+        <path stroke="#82684e" stroke-width="2" d="M103 39V45M95 52H99M94 61H99M98 68L102 65M106 70V75M113 67L118 70M112 58V63M116 50H121" />
+      </g>
+      <use href="#krampus-horn" transform="translate(255 0) scale(-1 1)" />
+      <path fill="#30282d" d="M118 56H137V59H141V65H145V63H152V67H149V70H145V74H143V85H140V91H135V95H121V92H116V87H113V75H109V72H104V68H100V63H107V65H113V61H118Z" />
+      <path fill="#796057" d="M105 66H109V68H114V73H110V70H107ZM141 68H146V66H148V68H145V71H141Z" />
+      <path fill="#594542" d="M108 68H112V70H114V72H111V70H108ZM142 69H145V68H147V69H145V71H142Z" />
+      <path fill="#796057" d="M120 60H135V63H139V69H141V82H138V88H134V92H122V89H118V85H116V73H118V66H120Z" />
+      <path fill="#a17a60" d="M121 61H132V64H136V67H132V66H123V68H119V65H121ZM117 74H121V79H118ZM136 74H139V80H136Z" />
+      <path fill="#594542" d="M117 67H123V69H126V73H118ZM131 69H135V67H140V73H132Z" />
+      <path fill="#30282d" d="M119 70H124V73H119ZM132 70H137V73H132Z" />
+      <path fill="#f2bc62" d="M120 70H123V72H120ZM133 70H136V72H133Z" />
+      <path fill="#454143" d="M125 69H130V74H134V78H122V74H125Z" />
+      <path fill="#0b090a" d="M122 76H125V78H122ZM130 76H133V78H130Z" />
+      <path fill="#594542" d="M119 79H122V81H119ZM136 78H139V80H136Z" />
+      <path fill="#30282d" d="M118 81H137V85H134V89H122V87H118Z" />
+      <path fill="#a17a60" d="M121 87H134V90H131V92H124V90H121Z" />
+      <path fill="#454143" d="M118 80H137V82H118ZM120 86H135V89H122V88H120Z" />
+      <path fill="#f0d7b1" d="M118 85V82H119V78H121V83H123V86H120V85ZM132 86V83H134V78H136V82H137V85H135V86Z" />
+      <path fill="#aa5146" d="M125 85H130V91H129V97H127V101H123V98H126V92H125Z" />
+      <path fill="#e58977" d="M127 87H129V91H128V97H126V99H125V97H127Z" />
+      <g class="krampus-startled">
+        <path fill="#796057" d="M116 65H125V75H116ZM131 65H141V75H131Z" />
+        <path fill="#30282d" d="M117 64H124V66H117ZM132 64H140V66H132ZM116 67H125V75H116ZM131 67H141V75H131Z" />
+        <path fill="#f0d7b1" d="M117 68H124V74H117ZM132 68H140V74H132Z" />
+        <path fill="#30282d" d="M118 69H120V73H118ZM133 69H135V73H133Z" />
+        <path fill="#b5d5dc" d="M143 72H145V75H147V79H143V77H142V75H143Z" />
+      </g>
+      <path fill="#a1a1a0" d="M117 88H120V93H124V96H136V93H140V88H143V95H139V99H123V97H119V94H117Z" />
+      <path fill="#e2d5b9" d="M118 89H120V92H118ZM123 95H126V97H123ZM132 96H135V98H132ZM140 90H142V94H140Z" />
+      <path fill="#604531" d="M128 98H136V108H128Z" />
+      <path fill="#c69a50" d="M130 99H134V102H136V107H128V102H130Z" />
+      <path fill="#ffe0a0" d="M130 101H132V104H130Z" />
+      <path fill="#604531" d="M130 106H134V108H130Z" />
+      </g>
+      </g>
+      <g class="krampus-startled">
+        <path fill="#30282d" d="M120 -34H129V-16H120ZM120 -14H129V-7H120Z" />
+        <path fill="#f2bc62" d="M122 -32H127V-18H122ZM122 -12H127V-9H122Z" />
+      </g>
+      </g>
+    </g>
+  </g>
+  <g class="carolers-visitor" aria-hidden="true">
+    <g class="carolers-sprite">
+      <g class="caroler">
+        <path fill="#30282d" d="M98 137H108V150H110V155H96V151H98ZM111 137H119V150H121V155H109V151H111Z" />
+        <path fill="#5a4544" d="M100 140H105V150H100ZM113 140H116V151H113Z" />
+        <path fill="#382c36" d="M101 86H114V89H118V96H121V122H119V145H113V147H100V144H95V123H94V99H97V91H101Z" />
+        <path fill="#8f4050" d="M102 90H112V93H116V101H118V122H116V142H101V140H98V122H97V102H100V95H102Z" />
+        <path fill="#b65d66" d="M102 95H107V138H101V120H100V103H102Z" />
+        <path fill="#dfa55e" d="M109 121H111V123H109ZM109 130H111V132H109ZM109 138H111V140H109Z" />
+        <path fill="#30282d" d="M101 67H114V70H117V81H115V86H111V89H104V86H100V82H98V72H101Z" />
+        <path fill="#e0b08b" d="M102 70H112V72H115V80H113V84H109V86H105V83H102V79H101V73H102Z" />
+        <path fill="#f3cda7" d="M103 71H110V74H103ZM102 77H105V81H103Z" />
+        <path fill="#6c4033" d="M99 70H103V76H101V83H98V74H99ZM112 70H115V72H117V84H114V78H113Z" />
+        <path fill="#30282d" d="M99 61H114V64H117V70H119V73H96V69H98V64H99Z" />
+        <path fill="#c29158" d="M101 63H112V65H115V69H99V66H101Z" />
+        <path fill="#f0d7b1" d="M97 69H117V72H97ZM104 58H109V62H104Z" />
+        <path fill="#30282d" d="M103 76H105V78H103ZM110 76H112V78H110ZM105 82H110V83H105Z" />
+        <g class="caroler-mouth-open">
+          <path fill="#713f2c" d="M105 80H110V82H111V85H109V87H106V85H104V82H105Z" />
+          <path fill="#f5d4b8" d="M106 81H109V83H106Z" />
+          <path fill="#c27569" d="M106 85H109V86H106Z" />
+        </g>
+        <path fill="#d4ae71" d="M101 87H114V91H109V94H101ZM110 92H114V105H110Z" />
+        <use href="#carolers-sheet-music" transform="translate(98 103)" />
+        <path fill="#d4ae71" d="M96 108H100V115H97V113H95V110H96ZM116 108H120V111H121V115H117V113H116Z" />
+      </g>
+      <g class="caroler">
+        <path fill="#30282d" d="M126 140H136V150H138V155H124V151H126ZM139 140H147V150H149V155H137V151H139Z" />
+        <path fill="#647080" d="M128 142H133V150H128ZM141 142H144V150H141Z" />
+        <path fill="#293642" d="M129 82H142V87H146V94H149V122H147V145H125V142H122V120H121V98H124V89H129Z" />
+        <path fill="#456078" d="M130 87H140V91H144V98H146V121H144V142H127V139H125V119H124V100H127V92H130Z" />
+        <path fill="#688396" d="M129 94H134V137H128V117H127V102H129Z" />
+        <path fill="#c7b18b" d="M137 119H139V121H137ZM137 129H139V131H137ZM137 138H139V140H137Z" />
+        <path fill="#30282d" d="M129 60H142V63H145V76H142V81H138V84H132V81H128V77H126V65H129Z" />
+        <path fill="#a87350" d="M130 63H140V65H143V75H140V79H137V81H133V78H130V74H129V66H130Z" />
+        <path fill="#cb966a" d="M131 64H138V67H131ZM130 70H133V75H130Z" />
+        <path fill="#30282d" d="M129 51H142V54H145V60H148V64H124V61H127V54H129Z" />
+        <path fill="#456078" d="M130 54H140V56H143V60H128V57H130Z" />
+        <path fill="#a1b6be" d="M125 60H147V63H125ZM133 48H138V52H133Z" />
+        <path fill="#30282d" d="M131 69H133V72H131ZM139 69H141V72H139ZM133 77H138V78H133Z" />
+        <g class="caroler-mouth-open">
+          <path fill="#4a3033" d="M133 75H138V77H139V81H137V83H134V81H132V77H133Z" />
+          <path fill="#f5d4b8" d="M134 76H137V78H134Z" />
+          <path fill="#c27569" d="M134 81H137V82H134Z" />
+        </g>
+        <path fill="#b55948" d="M127 83H143V88H138V91H128ZM139 88H143V102H139Z" />
+        <use href="#carolers-sheet-music" transform="translate(126 99)" />
+        <path fill="#b55948" d="M124 104H128V112H125V109H123V106H124ZM144 104H148V107H149V112H145V109H144Z" />
+      </g>
+      <g class="caroler">
+        <path fill="#30282d" d="M154 139H164V150H166V155H152V151H154ZM167 139H175V150H177V155H165V151H167Z" />
+        <path fill="#7a654b" d="M156 141H161V150H156ZM169 141H172V151H169Z" />
+        <path fill="#293e37" d="M157 88H170V91H174V98H177V122H175V145H153V142H150V121H149V101H152V93H157Z" />
+        <path fill="#52735c" d="M158 92H168V95H172V101H174V121H172V142H155V139H153V120H152V103H155V97H158Z" />
+        <path fill="#78916c" d="M157 99H162V138H156V119H155V105H157Z" />
+        <path fill="#e0be7c" d="M165 123H167V125H165ZM165 132H167V134H165ZM165 139H167V141H165Z" />
+        <path fill="#30282d" d="M157 67H170V70H173V83H170V88H166V91H160V88H156V84H154V73H157Z" />
+        <path fill="#c99776" d="M158 70H168V72H171V81H168V86H165V88H161V85H158V81H157V74H158Z" />
+        <path fill="#e8b993" d="M159 71H166V74H159ZM158 77H161V82H158Z" />
+        <path fill="#e3ddd0" d="M155 71H159V75H157V85H155ZM168 71H171V73H173V85H170V78H169Z" />
+        <path fill="#30282d" d="M156 61H170V64H173V69H176V73H152V69H154V64H156Z" />
+        <path fill="#52735c" d="M157 64H169V66H171V69H155V66H157Z" />
+        <path fill="#d8cba6" d="M153 69H175V72H153ZM160 58H165V62H160Z" />
+        <path fill="#30282d" d="M159 76H161V79H159ZM167 76H169V79H167ZM161 83H166V84H161Z" />
+        <g class="caroler-mouth-open">
+          <path fill="#713f2c" d="M161 81H166V83H167V87H165V89H162V87H160V83H161Z" />
+          <path fill="#f5d4b8" d="M162 82H165V84H162Z" />
+          <path fill="#c27569" d="M162 87H165V88H162Z" />
+        </g>
+        <path fill="#d4ae71" d="M155 89H171V94H166V97H156ZM167 94H171V107H167Z" />
+        <use href="#carolers-sheet-music" transform="translate(154 105)" />
+        <path fill="#d4ae71" d="M152 110H156V118H153V115H151V112H152ZM172 110H176V113H177V118H173V115H172Z" />
+      </g>
+    </g>
+  </g>
+  <g class="yeti-visitor" aria-hidden="true">
+    <g class="yeti-sprite">
+      <g class="yeti-turn">
+      <g transform="translate(57 155) scale(1.9) translate(-145 -155)">
+        <g fill="#1f1b1e">
+          <path d="M137 126H140V140H138V148H136V155H133V148H135V140H137ZM129 153H136V155H129Z" />
+          <path d="M153 126H150V140H152V148H154V155H157V148H155V140H153ZM154 153H161V155H154Z" />
+          <path d="M141 88H149V94H141Z" />
+          <path d="M138 92H152V94H156V96H159V99H161V103H163V121H161V125H159V128H155V130H135V128H131V125H129V121H127V103H129V99H131V96H134V94H138Z" />
+        </g>
+        <path fill="#b9b9bd" d="M139 94H151V96H155V98H157V101H159V105H161V120H159V124H157V126H153V128H137V126H133V124H131V120H129V105H131V101H133V98H135V96H139Z" />
+        <path fill="#d6d6da" d="M137 99H143V101H137ZM133 104H137V114H133Z" />
+        <path fill="#94949a" d="M153 118H157V122H153ZM143 124H151V126H143Z" />
+        <g class="yeti-rest" fill="#1f1b1e">
+          <path d="M126 103H130V105H126ZM123 105H126V107H123ZM121 107H123V109H121ZM120 109H122V120H120ZM117 120H125V122H117ZM117 122H119V127H117ZM120 122H122V128H120ZM123 122H125V127H123Z" />
+          <path d="M160 103H164V105H160ZM164 105H167V107H164ZM167 107H169V109H167ZM168 109H170V120H168ZM165 120H173V122H165ZM171 122H173V127H171ZM168 122H170V128H168ZM165 122H167V127H165Z" />
+        </g>
+        <g class="yeti-roar" fill="#1f1b1e">
+          <path d="M126 99H130V101H126ZM123 97H126V99H123ZM121 95H123V97H121ZM120 76H122V96H120ZM116 74H126V76H116ZM116 66H118V74H116ZM120 66H122V74H120ZM124 66H126V74H124Z" />
+          <path d="M160 99H164V101H160ZM164 97H167V99H164ZM167 95H169V97H167ZM168 76H170V96H168ZM164 74H174V76H164ZM172 66H174V74H172ZM168 66H170V74H168ZM164 66H166V74H164Z" />
+        </g>
+        <g class="yeti-head">
+        <path fill="#1f1b1e" d="M132 60H136V62H154V60H158V64H160V82H158V88H155V92H135V88H132V82H130V64H132Z" />
+        <path fill="#6e6e74" d="M134 63H156V66H158V81H156V87H153V90H137V87H134V81H132V66H134Z" />
+        <path fill="#8c8c92" d="M136 64H154V66H136Z" />
+        <path fill="#1f1b1e" d="M136 67H138V68H140V69H142V71H140V70H138V69H136ZM154 67H152V68H150V69H148V71H150V70H152V69H154Z" />
+        <path fill="#e0302a" d="M138 71H141V73H138ZM149 71H152V73H149Z" />
+        <path fill="#1f1b1e" d="M138 78H152V82H138Z" />
+        <path fill="#f2d23a" d="M139 79H141V81H139ZM142 79H144V81H142ZM146 79H148V81H146ZM149 79H151V81H149Z" />
+        <g class="yeti-worried">
+          <path fill="#6e6e74" d="M135 66H155V84H135Z" />
+          <path fill="#1f1b1e" d="M136 70H138V68H140V66H143V68H141V70H139V72H136ZM147 66H150V68H152V70H154V72H151V70H149V68H147Z" />
+          <path fill="#e0302a" d="M138 73H142V76H138ZM148 73H152V76H148Z" />
+          <path fill="#1f1b1e" d="M141 79H149V81H151V84H149V82H141V84H139V81H141Z" />
+          <path fill="#f2d23a" d="M141 81H143V82H141ZM147 81H149V82H147Z" />
+        </g>
+        <g class="yeti-roar">
+          <path fill="#1f1b1e" d="M136 76H154V89H136Z" />
+          <path fill="#f2d23a" d="M137 77H153V80H137ZM137 85H153V88H137Z" />
+          <path fill="#d63a2e" d="M139 80H151V85H139Z" />
+          <path fill="#1f1b1e" d="M140 77H141V80H140ZM144 77H145V80H144ZM148 77H149V80H148ZM142 85H143V88H142ZM146 85H147V88H146ZM150 85H151V88H150Z" />
+        </g>
+        </g>
+      </g>
+      </g>
+    </g>
+  </g>
+  <g class="mrs-claus-visitor" aria-hidden="true">
+    <g class="mrs-claus-sprite">
+      <g transform="translate(129 155) scale(1.55 1.65) translate(-25 -155)">
+        <path fill="#35252a" d="M13 151H22V155H11V153H13ZM28 151H37V153H39V155H28Z" />
+        <path fill="#846257" d="M14 152H18V153H14ZM31 152H35V153H31Z" />
+        <path fill="#692a2b" d="M17 106H33V110H35V118H37V124H39V131H41V138H43V145H44V151H6V145H7V138H9V131H11V124H13V118H15V110H17Z" />
+        <path fill="#b73932" d="M18 107H32V111H34V119H36V125H38V132H40V139H42V146H43V150H7V146H8V139H10V132H12V125H14V119H16V111H18Z" />
+        <path fill="#d45743" d="M18 110H22V117H18ZM20 122H24V143H20Z" />
+        <path fill="#e2785b" d="M19 111H21V114H19ZM21 124H23V131H21Z" />
+        <path fill="#812f2e" d="M15 127H17V143H15ZM33 129H35V143H33ZM28 123H29V140H28Z" />
+        <path fill="#e4b458" d="M7 142H43V144H7Z" />
+        <path fill="#ffe19c" d="M10 142H16V143H10ZM27 142H34V143H27Z" />
+        <path fill="#9ea8b5" d="M6 144H44V151H6Z" />
+        <path fill="#f3efe3" d="M7 144H43V150H7Z" />
+        <path fill="#fffaf0" d="M9 145H18V146H9ZM26 145H36V146H26Z" />
+        <path fill="#c9973f" d="M13 118H37V121H13Z" />
+        <path fill="#e4b458" d="M14 118H36V120H14Z" />
+        <path fill="#ffe19c" d="M16 118H20V119H16ZM28 118H31V119H28Z" />
+        <path fill="#c9973f" d="M24 110H26V112H24ZM24 114H26V116H24Z" />
+        <path fill="#ffe19c" d="M24 110H25V111H24ZM24 114H25V115H24Z" />
+        <path fill="#803136" d="M12 107H17V122H10V110H12Z" />
+        <path fill="#b73932" d="M12 108H16V121H11V110H12Z" />
+        <path fill="#d45743" d="M13 109H15V118H13Z" />
+        <path fill="#8291a3" d="M9 121H17V125H9Z" />
+        <path fill="#f3efe3" d="M10 121H16V124H10Z" />
+        <path fill="#e4b458" d="M10 121H16V122H10Z" />
+        <path fill="#694039" d="M10 125H16V129H10Z" />
+        <path fill="#e8b184" d="M11 125H15V128H11Z" />
+        <path fill="#803136" d="M33 107H38V110H40V122H33Z" />
+        <path fill="#b73932" d="M34 108H38V110H39V121H34Z" />
+        <path fill="#d45743" d="M35 109H37V118H35Z" />
+        <path fill="#8291a3" d="M33 121H41V125H33Z" />
+        <path fill="#f3efe3" d="M34 121H40V124H34Z" />
+        <path fill="#e4b458" d="M34 121H40V122H34Z" />
+        <path fill="#694039" d="M34 125H40V129H34Z" />
+        <path fill="#e8b184" d="M35 125H39V128H35Z" />
+        <path fill="#9ea8b5" d="M16 105H34V109H16Z" />
+        <path fill="#f3efe3" d="M17 105H33V108H17Z" />
+        <path fill="#fffaf0" d="M18 107H22V108H18ZM28 107H32V108H28Z" />
+        <path fill="#694039" d="M17 88H33V90H35V101H33V104H31V106H19V104H17V101H15V90H17Z" />
+        <path fill="#e8b184" d="M18 89H32V91H34V100H32V103H30V105H20V103H18V100H16V91H18Z" />
+        <path fill="#f2c99e" d="M19 90H31V94H19Z" />
+        <path fill="#c77264" d="M17 99H20V101H17ZM30 99H33V101H30Z" />
+        <path fill="#d9996f" d="M24 97H26V99H24Z" />
+        <path fill="#8a3b35" d="M22 100H23V101H22ZM27 100H28V101H27ZM23 101H27V102H23Z" />
+        <path fill="#9eaebc" d="M19 76H31V78H33V82H17V78H19Z" />
+        <path fill="#f3f5ef" d="M20 77H30V79H32V82H18V79H20Z" />
+        <path fill="#fffdf3" d="M21 78H25V79H21Z" />
+        <path fill="#9eaebc" d="M14 81H36V85H37V97H34V90H16V97H13V85H14Z" />
+        <path fill="#f3f5ef" d="M15 82H35V86H36V96H35V89H15V96H14V86H15Z" />
+        <path fill="#fffdf3" d="M18 83H24V84H18ZM27 84H32V85H27Z" />
+        <path fill="#d2dde0" d="M14 90H15V95H14ZM35 90H36V95H35ZM20 87H30V88H20Z" />
+        <path fill="#e4b458" d="M30 79H32V81H30Z" />
+        <path fill="#3e394b" d="M20 95H22V97H20ZM28 95H30V97H28Z" />
+        <path fill="#c9973f" d="M18 93H24V94H18ZM18 97H24V98H18ZM18 94H19V97H18ZM23 94H24V97H23ZM26 93H32V94H26ZM26 97H32V98H26ZM26 94H27V97H26ZM31 94H32V97H31ZM24 95H26V96H24ZM16 94H18V95H16ZM32 94H34V95H32Z" />
+        <path fill="#fffdf3" d="M19 94H20V95H19ZM27 94H28V95H27Z" />
+      </g>
+    </g>
+  </g>
+  <g class="love-hearts" aria-hidden="true">
+    <g transform="translate(53 34)"><g class="love-heart love-heart-1"><path fill="#7a1f24" d="M1 0H4V1H5V0H8V1H9V4H8V5H7V6H6V7H3V6H2V5H1V4H0V1H1Z" /><path fill="#e0453a" d="M1 1H4V2H5V1H8V4H7V5H6V6H3V5H2V4H1Z" /><path fill="#ff8a7a" d="M2 2H3V3H2Z" /></g></g>
+    <g transform="translate(36 14)"><g class="love-heart love-heart-2"><path fill="#7a1f24" d="M1 0H4V1H5V0H8V1H9V4H8V5H7V6H6V7H3V6H2V5H1V4H0V1H1Z" /><path fill="#e0453a" d="M1 1H4V2H5V1H8V4H7V5H6V6H3V5H2V4H1Z" /><path fill="#ff8a7a" d="M2 2H3V3H2Z" /></g></g>
+    <g transform="translate(98 30)"><g class="love-heart love-heart-3"><path fill="#7a1f24" d="M1 0H4V1H5V0H8V1H9V4H8V5H7V6H6V7H3V6H2V5H1V4H0V1H1Z" /><path fill="#e0453a" d="M1 1H4V2H5V1H8V4H7V5H6V6H3V5H2V4H1Z" /><path fill="#ff8a7a" d="M2 2H3V3H2Z" /></g></g>
+    <g transform="translate(116 8)"><g class="love-heart love-heart-4"><path fill="#7a1f24" d="M1 0H4V1H5V0H8V1H9V4H8V5H7V6H6V7H3V6H2V5H1V4H0V1H1Z" /><path fill="#e0453a" d="M1 1H4V2H5V1H8V4H7V5H6V6H3V5H2V4H1Z" /><path fill="#ff8a7a" d="M2 2H3V3H2Z" /></g></g>
+    <g transform="translate(78 12)"><g class="love-heart love-heart-5"><path fill="#7a1f24" d="M1 0H4V1H5V0H8V1H9V4H8V5H7V6H6V7H3V6H2V5H1V4H0V1H1Z" /><path fill="#e0453a" d="M1 1H4V2H5V1H8V4H7V5H6V6H3V5H2V4H1Z" /><path fill="#ff8a7a" d="M2 2H3V3H2Z" /></g></g>
+    <g transform="translate(146 38)"><g class="love-heart love-heart-6"><path fill="#7a1f24" d="M1 0H4V1H5V0H8V1H9V4H8V5H7V6H6V7H3V6H2V5H1V4H0V1H1Z" /><path fill="#e0453a" d="M1 1H4V2H5V1H8V4H7V5H6V6H3V5H2V4H1Z" /><path fill="#ff8a7a" d="M2 2H3V3H2Z" /></g></g>
+  </g>
+  <g class="speech-bubble" aria-hidden="true">
+    <path class="standard-speech-frame" fill="#51483e" d="M9 3H107V5H110V25H107V28H9V26H6V6H9Z" />
+    <path class="music-speech-frame" fill="#51483e" d="M9 -55H107V-53H110V25H107V28H9V26H6V-52H9Z" />
+    <g class="speech-tail">
+      <path fill="#51483e" d="M31 26H40V31H36V34H31Z" />
+      <path fill="#fbf1db" d="M33 25H38V29H35V31H33Z" />
+    </g>
+    <path class="standard-speech-frame" fill="#fbf1db" d="M10 5H106V7H108V24H106V26H10V24H8V7H10Z" />
+    <path class="music-speech-frame" fill="#fbf1db" d="M10 -53H106V-51H108V24H106V26H10V24H8V-51H10Z" />
+    <text x="58" y="14" text-anchor="middle" fill="#403a36" font-family="Courier New, monospace" font-size="8.5" font-weight="bold" shape-rendering="auto" />
+    <text x="58" y="23" text-anchor="middle" fill="#403a36" font-family="Courier New, monospace" font-size="8.5" font-weight="bold" shape-rendering="auto" />
+  </g>
+  <g clip-path="url(#campfire-original-bounds)">
+  <g class="hand">
+    <path fill="#333f3c" d="M200 70H230V104H200V102H196V73H200Z" />
+    <path fill="#607466" d="M202 73H230V100H202V98H199V76H202Z" />
+    <path fill="#829587" d="M203 74H230V79H203ZM205 81H213V83H205Z" />
+    <path fill="#46594e" d="M203 94H230V100H203ZM212 87H220V89H212Z" />
+    <path fill="#765e4b" d="M194 71H201V73H203V100H201V103H194V100H191V74H194Z" />
+    <path fill="#e1cfb0" d="M195 74H200V76H201V98H199V100H195V98H194V76H195Z" />
+    <path fill="#f3e5cb" d="M195 75H198V96H195Z" />
+    <path fill="#bda68b" d="M198 78H200V82H198ZM198 91H200V96H198Z" />
+    <g class="added-log">
+      <path fill="#48291f" d="M141 88H145V85H181V88H186V92H189V106H186V110H181V113H145V110H141V106H137V92H141Z" />
+      <path fill="#80503a" d="M145 88H180V91H184V94H186V104H183V108H180V110H145V107H142V93H145Z" />
+      <path fill="#a36a48" d="M149 89H178V92H182V96H184V101H181V105H177V107H149Z" />
+      <path fill="#c38858" d="M152 90H170V92H152ZM160 95H177V97H160ZM153 102H168V104H153ZM171 105H180V107H171Z" />
+      <path fill="#69402c" d="M154 93H165V95H154ZM169 99H181V101H169ZM155 106H165V108H155Z" />
+      <path fill="#d49a66" d="M141 92H144V89H149V91H152V107H149V110H144V107H141Z" />
+      <path fill="#98603d" d="M144 92H149V94H151V105H149V107H144V105H142V94H144Z" />
+      <path fill="#efb87c" d="M145 94H148V96H149V103H147V105H144V102H143V97H145Z" />
+      <path fill="#a36a48" d="M145 97H148V102H145Z" />
+    </g>
+    <path fill="#713f2c" d="M176 76H190V79H194V91H191V97H188V100H184V99H182V102H178V101H176V103H172V101H170V99H168V100H164V98H162V96H159V93H157V88H159V84H163V81H169V78H176Z" />
+    <path fill="#e6b18a" d="M176 79H188V81H191V90H189V95H186V97H184V92H182V99H179V92H177V100H174V98H173V90H171V97H167V95H165V89H163V93H161V91H160V87H163V84H167V82H172V80H176Z" />
+    <path fill="#f7cda7" d="M165 83H170V81H176V80H183V82H175V84H169V86H163V85H165ZM163 87H165V91H163ZM168 87H171V94H168ZM174 86H177V96H174ZM180 86H183V96H180ZM186 87H189V93H186Z" />
+    <path fill="#bc8767" d="M165 91H167V95H165ZM171 91H173V97H171ZM177 91H179V99H177ZM183 92H185V97H183Z" />
+  </g>
+  </g>
+</svg>
